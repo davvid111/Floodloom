@@ -4,20 +4,24 @@
 
 @layer base {
   :root {
-    --bg-paper: #F4F3EE;
+    --bg-abyss: #05131E;
     --bg-navy: #081E2E;
+    --bg-marine: #0D293E;
+    --bg-paper: #F4F3EE;
+    --bg-ivory: #FAF9F5;
     --text-ink: #081E2E;
     --text-paper: #F4F3EE;
     --text-muted: #4E5D68;
     --accent-teal: #007870;
+    --accent-teal-bright: #0E9A8E;
     --line-light: rgba(8, 30, 46, 0.12);
     --line-dark: rgba(244, 243, 238, 0.14);
   }
 
   html,
   body {
-    background-color: #F4F3EE;
-    color: #081E2E;
+    background-color: #05131E;
+    color: #F4F3EE;
     overflow-x: clip;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
@@ -34,6 +38,26 @@
   .font-mono,
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes stormWaveDrift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes subtlePulseBeacon {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
   }
 }
 
@@ -66,12 +90,71 @@
     border: 1px solid rgba(244, 243, 238, 0.14);
   }
 
-  /* Architectural horizontal slide-fill CTA button */
+  /* Sculptural Spatial Surfaces — Eliminating Flat UI */
+  .glass-marine {
+    background: linear-gradient(
+      155deg,
+      rgba(17, 46, 68, 0.80) 0%,
+      rgba(8, 28, 43, 0.90) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(244, 243, 238, 0.14);
+    border-top-color: rgba(244, 243, 238, 0.25);
+    box-shadow:
+      0 28px 65px -20px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(244, 243, 238, 0.08);
+  }
+
+  .glass-marine-elevated {
+    background: linear-gradient(
+      160deg,
+      rgba(20, 56, 82, 0.88) 0%,
+      rgba(8, 30, 46, 0.94) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 120, 112, 0.45);
+    border-top-color: rgba(14, 154, 142, 0.65);
+    box-shadow:
+      0 32px 76px -18px rgba(0, 0, 0, 0.72),
+      0 0 42px -14px rgba(0, 120, 112, 0.28),
+      inset 0 1px 0 rgba(244, 243, 238, 0.12);
+  }
+
+  .plate-ivory {
+    background: linear-gradient(180deg, #FCFBF8 0%, #F5F4EE 100%);
+    border: 1px solid rgba(8, 30, 46, 0.11);
+    border-top-color: rgba(255, 255, 255, 0.85);
+    box-shadow:
+      0 26px 56px -22px rgba(8, 30, 46, 0.22),
+      0 6px 16px -6px rgba(8, 30, 46, 0.08);
+  }
+
+  .storm-caustic-backdrop {
+    background:
+      radial-gradient(ellipse 75% 45% at 50% 0%, rgba(0, 120, 112, 0.18), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 85% 95%, rgba(14, 72, 92, 0.22), transparent 65%),
+      linear-gradient(180deg, #061622 0%, #081E2E 52%, #05131E 100%);
+  }
+
+  .animate-storm-wave {
+    animation: stormWaveDrift 18s linear infinite;
+  }
+
+  .animate-storm-beacon {
+    animation: subtlePulseBeacon 2.4s ease-in-out infinite;
+  }
+
+  /* Architectural horizontal slide-fill CTA buttons with physical depth */
   .btn-architectural-primary {
-    @apply relative inline-flex items-center justify-between gap-4 overflow-hidden rounded-none px-6 py-4 font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300;
-    background-color: #007870;
+    @apply relative inline-flex items-center justify-between gap-4 overflow-hidden rounded-[2px] px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-300;
+    background: linear-gradient(180deg, #098A7F 0%, #007870 100%);
     color: #F4F3EE;
-    border: 1px solid #007870;
+    border: 1px solid rgba(14, 170, 156, 0.55);
+    box-shadow:
+      0 14px 32px -10px rgba(0, 120, 112, 0.55),
+      inset 0 1px 0 rgba(244, 243, 238, 0.22);
   }
 
   .btn-architectural-primary::before {
@@ -91,20 +174,23 @@
   .btn-architectural-primary:hover {
     color: #081E2E;
     border-color: #F4F3EE;
+    transform: translateY(-1px);
   }
 
   .btn-architectural-ghost-dark {
-    @apply relative inline-flex items-center justify-between gap-4 overflow-hidden rounded-none px-6 py-4 font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300;
-    background-color: rgba(8, 30, 46, 0.45);
+    @apply relative inline-flex items-center justify-between gap-4 overflow-hidden rounded-[2px] px-6 py-4 font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300;
+    background-color: rgba(8, 30, 46, 0.55);
+    backdrop-filter: blur(10px);
     color: #F4F3EE;
     border: 1px solid rgba(244, 243, 238, 0.32);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
   }
 
   .btn-architectural-ghost-dark::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-color: rgba(244, 243, 238, 0.12);
+    background-color: rgba(244, 243, 238, 0.14);
     transform: translateX(-101%);
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 0;
@@ -116,5 +202,6 @@
 
   .btn-architectural-ghost-dark:hover {
     border-color: #F4F3EE;
+    transform: translateY(-1px);
   }
 }

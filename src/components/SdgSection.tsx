@@ -2,13 +2,17 @@ import React from 'react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { Reveal, SectionEyebrow } from './Reveal';
+import { TiltSurface } from './TiltSurface';
 
 export const SdgSection: React.FC = () => {
   const { lang, t } = useLanguage();
   const { sdg } = siteConfig;
 
   return (
-    <section id="sdg" className="bg-paper py-28 text-navy hairline-b-light lg:py-44">
+    <section
+      id="sdg"
+      className="bg-gradient-to-b from-[#ECEAE1] via-paper to-[#EAE7DE] py-24 text-navy hairline-b-light lg:py-36"
+    >
       <div className="editorial-container">
         <Reveal>
           <div className="max-w-3xl">
@@ -17,7 +21,7 @@ export const SdgSection: React.FC = () => {
               className={`font-sans font-semibold text-navy ${
                 lang === 'en'
                   ? 'text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.06] tracking-[-0.03em]'
-                  : 'text-[clamp(1.8rem,2.9vw,2.7rem)] leading-[1.18] tracking-[-0.01em]'
+                  : 'text-[clamp(1.75rem,2.9vw,2.7rem)] leading-[1.18] tracking-[-0.01em]'
               }`}
             >
               {t(sdg.title)}
@@ -25,32 +29,42 @@ export const SdgSection: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* Swiss Editorial Horizontal SDG Ledger (No Icon Badges or Rainbow Blocks) */}
-        <div className="mt-14 divide-y divide-navy/12 hairline-t-light hairline-b-light lg:mt-20">
+        {/* Sculptural 3-Column Architectural Monolith Triptych (Zero Circular Icon Cards) */}
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-3">
           {sdg.goals.map((goal, idx) => (
             <Reveal key={goal.number} delay={idx * 0.06}>
-              <div className="grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-baseline md:py-12">
-                <div className="md:col-span-3">
-                  <div className="font-mono text-3xl font-bold tracking-tight text-navy tabular-nums md:text-4xl">
+              <TiltSurface
+                maxTilt={4}
+                className="plate-ivory group relative flex h-full flex-col justify-between overflow-hidden rounded-[3px] border-t-[3px] border-t-teal p-7 md:p-8"
+              >
+                {/* Monumental Architectural Watermark Numeral */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2 -top-6 select-none font-mono text-[8.5rem] font-bold leading-none text-navy/[0.045] transition-colors duration-500 group-hover:text-teal/[0.08]"
+                >
+                  {goal.numeral}
+                </span>
+
+                <div className="relative z-10">
+                  <div className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-teal">
                     {goal.number}
                   </div>
-                </div>
-
-                <div className="md:col-span-4">
-                  <h3 className="font-sans text-xl font-semibold text-navy">
+                  <h3 className="mt-3 font-sans text-xl font-semibold text-navy md:text-2xl">
                     {t(goal.title)}
                   </h3>
-                  <div className="mt-2 inline-block border-l-[2px] border-teal pl-2.5 font-mono text-xs font-semibold text-teal">
+                  <div className="mt-4 inline-block border-l-[3px] border-teal bg-navy/[0.04] px-3 py-1.5 font-mono text-xs font-semibold text-navy">
                     {t(goal.metric)}
                   </div>
-                </div>
-
-                <div className="md:col-span-5">
-                  <p className="text-sm leading-relaxed text-slateMuted md:text-[15px]">
+                  <p className="mt-5 text-sm leading-relaxed text-slateMuted">
                     {t(goal.description)}
                   </p>
                 </div>
-              </div>
+
+                <div className="relative z-10 mt-8 flex items-center justify-between border-t border-navy/10 pt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
+                  <span>UNITED NATIONS 2030 AGENDA</span>
+                  <span className="font-bold text-teal">0{idx + 1}</span>
+                </div>
+              </TiltSurface>
             </Reveal>
           ))}
         </div>

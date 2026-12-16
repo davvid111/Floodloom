@@ -2,27 +2,38 @@
  * Floodloom Centralized Configuration (`src/config/siteConfig.ts`)
  * -----------------------------------------------------------------------------
  * SINGLE SOURCE OF TRUTH for Global Division & China Division synchronization.
- * Ensure brand spelling (`Floodloom`), technical specs, video links, and team
- * titles remain 100% aligned with the Business Plan & Innovation Video.
+ * Brand spelling globally locked to `Floodloom`.
  *
  * CONRAD CHALLENGE CONFIDENTIALITY RED-LINE NOTICE:
- * Never add unit prices, manufacturing costs, gross margins, financial projections,
- * funding targets, chemical coating formulas, or internal tolerance tables here.
+ * Zero unit prices, manufacturing costs, gross margins, financial forecasts,
+ * funding targets, chemical coating formulas, or proprietary tolerances.
  */
 
 export type Language = 'en' | 'zh';
-
 export type EngineeringStatusType = 'target' | 'verified';
 
 export interface MetricItem {
   id: string;
   value: Record<Language, string>;
-  unit?: Record<Language, string>;
   label: Record<Language, string>;
   detail: Record<Language, string>;
   statusType: EngineeringStatusType;
-  /** Rigorous engineering status label (e.g. "Design Target" vs "Prototype Verified") */
   statusLabel: Record<Language, string>;
+}
+
+export interface FeaRevisionItem {
+  id: string;
+  code: string;
+  fromRev: string;
+  toRev: string;
+  image: string;
+  meshSize: string;
+  title: Record<Language, string>;
+  verticalChange: string;
+  pullChange: string;
+  weldEndChange: string;
+  gradedNote?: Record<Language, string>;
+  insight: Record<Language, string>;
 }
 
 export interface TeamMember {
@@ -46,8 +57,8 @@ export const siteConfig = {
       zh: 'Floodloom 防洪毯 — 整卷速展自稳式柔性防洪屏障',
     },
     tagline: {
-      en: 'Unroll protection. Keep critical entrances dry.',
-      zh: '展开防线，在暴雨进水前守护日常运营。',
+      en: 'Unroll protection before the surge reaches your threshold.',
+      zh: '在洪水漫过门槛前，展开即刻成坝。',
     },
     competitionBadge: {
       en: 'CONRAD CHALLENGE · OFFICIAL INNOVATION SHOWCASE',
@@ -59,53 +70,79 @@ export const siteConfig = {
     },
     contactEmail: 'donliuyh@163.com',
     websiteUrl: 'https://floodloom.us',
-    repositoryUrl: '#technology',
   },
 
   // 2. Top Navigation Anchors (6 Mandatory Anchors)
   navigation: [
-    { id: 'problem', index: '01', label: { en: 'Problem', zh: '痛点与机遇' } },
-    { id: 'product', index: '02', label: { en: 'Product', zh: '产品与对比' } },
+    { id: 'problem', index: '01', label: { en: 'Background & Problem', zh: '背景与痛点' } },
+    { id: 'product', index: '02', label: { en: 'Product & 3D', zh: '产品与3D演示' } },
     { id: 'innovation', index: '03', label: { en: 'Innovation', zh: '核心创新' } },
-    { id: 'technology', index: '04', label: { en: 'Technology', zh: '技术与验证' } },
+    { id: 'technology', index: '04', label: { en: 'Mechanics & FEA', zh: '力学与验证' } },
     { id: 'sdg', index: '05', label: { en: 'SDG', zh: '可持续发展' } },
     { id: 'team', index: '06', label: { en: 'Team', zh: '团队与初心' } },
   ],
 
-  // 3. Hero Section & Core Engineering Telemetry
-  // Note: Update `statusLabel` from "Design Target" to "Prototype Verified" as tests sign off.
+  // 3. Hero Section — Impending Floodstorm Atmosphere + Core Telemetry
   hero: {
-    eyebrow: {
-      en: '01 — RAPID THRESHOLD FLOOD DEFENSE SYSTEM',
-      zh: '01 — 城市低洼入口快速防洪密封系统',
+    alertTag: {
+      en: 'STORM SURGE WARNING · LAST-METER THRESHOLD DEFENSE',
+      zh: '极端暴雨预警 · 城市低洼入口最后一米应急防线',
     },
     headlinePrefix: {
-      en: 'Seal a 10-meter entrance in ',
-      zh: '在暴雨漫入前，',
+      en: 'The flood is minutes away. Seal a 10 m entrance in ',
+      zh: '洪水迫在眉睫，',
     },
     headlineItalicAccent: {
       en: 'sixty seconds',
       zh: '60 秒封堵 10 米入口',
     },
     headlineSuffix: {
-      en: ' before floodwater arrives.',
-      zh: '的整卷柔性防洪毯。',
+      en: '.',
+      zh: '。',
     },
     definition: {
-      en: 'Floodloom is a pre-assembled 8 m / 10 m continuous roll-out textile flood barrier—eliminating sandbag hauling and piecewise assembly.',
-      zh: 'Floodloom 是一款预装配 8 米 / 10 米整卷连续展开式工业织物防洪毯，彻底省去沙袋填装搬运与多模块逐件拼装。',
+      en: 'Floodloom is a pre-assembled 8 m / 10 m continuous roll-out textile flood barrier with sculpted 4-hole internal diaphragms and water-activated hydrostatic self-sealing.',
+      zh: 'Floodloom 是一款预装配 8 米 / 10 米一体卷收式柔性防洪毯：内置 31 片四孔优化隔片与前缘浮力脊，借洪水自身重力压紧底裙、即刻筑起 0.5 米拦水防线。',
     },
     scenario: {
-      en: 'Under sudden storm warnings, two duty staff unroll 10 m in 20s and anchor end-seals in 40s—or a single resident seals a home or shop doorway in under 3 minutes.',
-      zh: '暴雨预警拉响时，2 名值班人员 20 秒连续铺展 10 米主防线、40 秒完成端封锚定；单人亦可于 3 分钟内独立密封住宅或临街商铺门槛。',
+      en: 'As extreme cloudburst runoff races down streets and garage ramps, two duty staff unroll 10 m in 20s and anchor end-seals in 40s—or a single resident seals a home or storefront doorway in under 3 minutes.',
+      zh: '当暴雨积水沿街面与车库坡道奔涌而来，2 名值班人员 20 秒连续铺展 10 米防线、40 秒完成端封锚定；单人亦可于 3 分钟内独立守护住宅或临街商铺门槛。',
     },
     ctaPrimary: {
-      en: 'Watch Innovation Video',
-      zh: '观看创新展示视频',
+      en: 'Launch 3D R12 Simulation',
+      zh: '体验实时 3D 防洪演示',
     },
     ctaSecondary: {
-      en: 'Explore Engineering',
-      zh: '探索工程结构',
+      en: 'Inspect FEA Mechanics',
+      zh: '查看 R04–R12 力学分析',
+    },
+    liveAlertCard: {
+      header: {
+        en: 'IMPENDING SURGE TELEMETRY',
+        zh: '暴雨漫水临境监测',
+      },
+      status: {
+        en: 'BREACH RISK: CRITICAL',
+        zh: '入口倒灌风险：高危',
+      },
+      lines: [
+        {
+          label: { en: 'Climate Driver', zh: '气候推手' },
+          value: { en: 'Approaching Super El Niño', zh: '超强厄尔尼诺周期逼近' },
+        },
+        {
+          label: { en: 'Ingress Window', zh: '黄金封堵窗口' },
+          value: { en: '< 15–30 min Flash Flood', zh: '< 15–30 分钟短时强降雨' },
+        },
+        {
+          label: { en: 'Floodloom Response', zh: 'Floodloom 响应' },
+          value: { en: '20s Unroll + 40s End-Seal', zh: '20s 铺展 + 40s 端封锚定' },
+        },
+        {
+          label: { en: 'Structural Proof', zh: '结构力学验证' },
+          value: { en: '-82.3% FEA Peak Stress (R12)', zh: 'R12 隔片峰值应力降 82.3%' },
+        },
+      ],
     },
     metrics: [
       {
@@ -123,28 +160,28 @@ export const siteConfig = {
         statusLabel: { en: 'Design Target', zh: '设计目标' },
       },
       {
-        id: 'mass',
-        value: { en: '2.5 kg/m', zh: '2.5 kg/m' },
+        id: 'fea',
+        value: { en: '-82.3% Stress', zh: '应力降 82.3%' },
         label: {
-          en: 'Lightweight Textile Roll',
-          zh: '轻量化工业织物卷材',
+          en: 'R04 → R12 FEA Optimization',
+          zh: 'R04 → R12 有限元力学迭代',
         },
         detail: {
-          en: '~25 kg per 10 m roll · Handled by existing duty teams with zero heavy equipment',
-          zh: '10 米整卷约 25 kg · 现有物业值班或家庭单人即可搬运展开，无需重型器械',
+          en: 'Diaphragm peak vertical stress ratio cut from 8.43 to 1.493; lower weld end E reduced 90.7%',
+          zh: '隔片竖向峰值应力比从 8.43 降至 1.493，下焊缝端点 E 应力集中骤降 90.7%',
         },
         statusType: 'verified',
-        statusLabel: { en: 'Prototype Verified', zh: '样机实测' },
+        statusLabel: { en: 'FEA Verified', zh: '有限元实证' },
       },
       {
         id: 'reuse',
         value: { en: '100+ Cycles', zh: '100+ 次复用' },
         label: {
-          en: 'Modular Consumable Renewal',
-          zh: '模块化密封件独立更换',
+          en: '2.5 kg/m & Modular Renewal',
+          zh: '2.5 kg/m 轻量与模块化替换',
         },
         detail: {
-          en: '0.5 m / 4h static head (≤ 0.5 L/min·m) · Replaceable wear skirt & end-seals',
+          en: '0.5 m / 4h static head (≤ 0.5 L/min·m) · Replaceable ground-wear skirt & end-seals',
           zh: '0.5 m / 4h 静水压保持 (≤ 0.5 L/min·m) · 底部磨损层与端封胶条可独立替换',
         },
         statusType: 'target',
@@ -153,19 +190,67 @@ export const siteConfig = {
     ] as MetricItem[],
   },
 
-  // 4. Section 02 — Problem (3-Part Narrative + Dual-Currency Global Data + USACE)
+  // 4. Section 02 — Project Background (Super El Niño) & Problem Urgency
   problem: {
     indexLabel: {
-      en: '02 — THE PROBLEM & URGENCY',
-      zh: '02 — 痛点与市场迫切机遇',
+      en: '02 — CLIMATE BACKGROUND & URBAN URGENCY',
+      zh: '02 — 项目背景（超强厄尔尼诺）与防洪痛点',
+    },
+    // NEW: Project Background — Approaching Super El Niño
+    elNino: {
+      eyebrow: {
+        en: 'PROJECT BACKGROUND · APPROACHING SUPER EL NIÑO CYCLE',
+        zh: '项目背景 · 即将来袭的最强厄尔尼诺气候危机',
+      },
+      headline: {
+        en: 'An intensifying El Niño is loading the atmosphere for unprecedented urban deluges.',
+        zh: '新一轮超强厄尔尼诺正在太平洋蓄势，极端城市暴雨内涝已迫在眉睫。',
+      },
+      narrative: {
+        en: 'Equatorial Pacific warming and shifting subtropical high-pressure systems during strong El Niño phases supercharge atmospheric water-vapor transport. Historically, peak El Niño and post-El Niño summers (1997–98, 2015–16, 2023–24) have triggered record-shattering monsoon cloudbursts, stalled rainbands, and sudden urban inundation across East Asia and global coastal basins. Municipal drainage upgrades take decades—yet the next extreme flood wave is already forming.',
+        zh: '赤道中东太平洋海温异常偏暖叠加西太平洋副热带高压剧烈摆动，将在强厄尔尼诺周期内大幅放大水汽输送与极端对流降水。历史气象记录（1997–98、2015–16、2023–24 强厄尔尼诺及其次年汛期）反复印证：强厄尔尼诺往往直接引爆破纪录的短时特大暴雨、持续梅雨洪峰与城市内涝。市政排水管网扩容动辄十年以上，而下一轮最强暴雨季已在路上——城市建筑的“最后一米入口”急需零土建、分钟级响应的防洪装备。',
+      },
+      signals: [
+        {
+          code: 'SIGNAL 01',
+          metric: { en: '+7% / +1°C', zh: '每升温 1°C +7%' },
+          title: { en: 'Clausius–Clapeyron Moisture Surge', zh: '大气持水能力指数级攀升' },
+          detail: {
+            en: 'Warmer El Niño ocean surfaces inject ~7% more moisture per °C into convective storm cells, intensifying hourly cloudburst peaks.',
+            zh: '异常偏暖的太平洋海面使强对流云团水汽含量骤增，直接推高城市 1 小时极端降水峰值。',
+          },
+        },
+        {
+          code: 'SIGNAL 02',
+          metric: { en: '43 Events / 2025', zh: '2025 年 43 次区域暴雨' },
+          title: { en: 'Accelerating Extreme Rain Frequency', zh: '区域性极端强降雨高频常态化' },
+          detail: {
+            en: 'Even ahead of the next super El Niño peak, China recorded 43 regional heavy rainfall events in 2025 alone (China MEM).',
+            zh: '即便在下一轮超强峰值到来前，2025 年中国已录得 43 次区域暴雨过程，地下车库与低洼临街商铺首当其冲。',
+          },
+        },
+        {
+          code: 'SIGNAL 03',
+          metric: { en: 'Last-Meter Gap', zh: '最后一米布防真空' },
+          title: { en: 'Drainage Overload Before Crews Arrive', zh: '管网超载与抢险到场的致命时间差' },
+          detail: {
+            en: 'When cloudburst intensity exceeds municipal sewer capacity, floodwater hits garage ramps and shops long before sandbag crews can mobilize.',
+            zh: '当短历时强降雨瞬间击穿管网排涝上限，积水在十余分钟内漫过门槛，远快于传统沙袋调集速度。',
+          },
+        },
+      ],
+      sourceNote: {
+        en: 'Climate context synthesized from WMO Global Climate Updates, NOAA ENSO Diagnostics & China Meteorological Administration (CMA) seasonal flood assessments.',
+        zh: '气候背景综合自世界气象组织 (WMO) 全球气候公报、NOAA ENSO 厄尔尼诺监测及中国气象局汛期极端降水评估。',
+      },
     },
     title: {
-      en: 'Extreme cloudbursts outpace legacy flood defenses.',
-      zh: '极端短时强降雨，正在击穿传统人工布防的时间窗口。',
+      en: 'When floodwater surges, legacy defenses fail on time, labor, and footprint.',
+      zh: '当洪水奔涌而至，传统防洪手段在时间、人力与空间上全面失守。',
     },
     lead: {
-      en: 'Underground garages, commercial storefronts, logistics parks, and low-lying homes face flash-flood ingress within minutes—yet existing defenses demand mass labor, deep apron space, or permanent civil construction.',
-      zh: '地下车库、临街商铺、工业园区与低洼住宅往往在预警后十余分钟内面临雨水倒灌，但现有防洪手段仍困于人海搬运、超大场地占用或永久土建改造。',
+      en: 'Underground garages, commercial storefronts, logistics parks, and low-lying homes face flash-flood ingress within minutes—yet legacy options still rely on mass hauling, bulky aprons, or permanent civil construction.',
+      zh: '地下车库、临街商铺、工业园区与低洼住宅往往在预警后十余分钟内面临雨水倒灌，但现有方案仍困于人海搬运、超大前裙占地或破坏性土建施工。',
     },
     part1Title: {
       en: 'PART I · AUTHORITATIVE DISASTER & ENGINEERING BENCHMARKS',
@@ -221,8 +306,8 @@ export const siteConfig = {
           zh: '城市极端强降雨从积水预警到低洼门槛漫入的应急窗口',
         },
         description: {
-          en: 'Intensifying convective rainstorms compress facility response windows globally, turning deployment speed per operator into the decisive variable between zero damage and total inundation.',
-          zh: '全球气候变暖加剧短历时强降水，留给社区与物业团队的现场封堵窗口被极度压缩，“单岗分钟级响应”成为防灾成败关键。',
+          en: 'Intensifying El Niño convective rainstorms compress facility response windows globally, turning deployment speed per operator into the decisive variable between zero damage and total inundation.',
+          zh: '强厄尔尼诺放大短历时强降水，留给社区与物业团队的现场封堵窗口被极度压缩，“单岗分钟级响应”成为防灾成败关键。',
         },
         source: {
           en: 'Source: WMO State of Global Water Resources & UNDRR / EM-DAT Urban Flood Risk Synthesis',
@@ -261,7 +346,7 @@ export const siteConfig = {
           zh: '刚性模块 ~6.78 kg/m · 传统水驱坝需 2 米前裙空间',
         },
         description: {
-          en: 'Rigid L-shaped barriers (e.g., NOAQ BW52 at ~6.78 kg/m) demand multi-trip piecewise assembly, conventional water-inflated dams (e.g., Water Gate) need ~2 m forward ground depth for 0.5 m protection, and fixed gates require costly masonry retrofits.',
+          en: 'Rigid L-shaped barriers (e.g., NOAQ BW52 at ~6.78 kg/m) demand multi-trip piecewise assembly, conventional water-inflated dams (e.g., Water Gate) need ~2 m forward ground depth for 0.5 m protection, and fixed gates require permanent masonry retrofits.',
           zh: '刚性挡板（如 NOAQ BW52 约 6.78 kg/m）需逐件搬运拼接且占库房；传统柔性水驱坝（如 Water Gate 0.5m 防护）需约 2 米长的前置铺地空间；固定防洪闸则需破坏墙体进行定制施工。',
         },
       },
@@ -299,181 +384,166 @@ export const siteConfig = {
     },
   },
 
-  // 5. Section 03 — Product Form, Scenarios, 180s Simulator & Competitive Matrix
+  // 5. Section 03 — Real Product: Live 3D R12 WebGL Centerpiece, Real 3D CAD Model, 180s Console & Matrix
   product: {
     indexLabel: {
-      en: '03 — PRODUCT ARCHITECTURE & COMPETITIVE BENCHMARK',
-      zh: '03 — 产品形态、实景应用与竞争优势矩阵',
+      en: '03 — REAL PRODUCT ARCHITECTURE & 3D DIGITAL TWIN',
+      zh: '03 — 真实产品构型、实时 3D 场景与竞争对比',
     },
     title: {
-      en: 'One continuous textile roll. Zero piecewise assembly.',
-      zh: '单卷连续成坝，零现场散件拼装。',
+      en: 'Continuous roll-out wedge architecture. Driven by water, restrained by sculpted 4-hole diaphragms.',
+      zh: '一体卷收楔形自稳防线：水压驱动抬升，四孔隔片精准承力。',
     },
     subtitle: {
-      en: 'Pre-engineered in standard 8 m and 10 m rolls (linkable for wider spans), Floodloom pairs matte high-denier hydrophobic fabric with water-pressure ground sealing.',
-      zh: '提供 8 米与 10 米标准整卷规格（多卷可连接延长），将高密疏水抗撕裂工业织物与水压自锁底裙融为一体。',
+      en: 'Inspect our authentic R12 8-meter storefront interactive WebGL 2 digital twin and actual 3D CAD structural model—engineered from 2 m prototype cross-sections at 250 mm diaphragm pitch.',
+      zh: '直接交互体验团队自主构建的 R12 8 米街铺实时 3D WebGL 演示与真实 3D CAD 结构模型（沿用 2 米样机截面与 250 mm 隔片节距）。',
     },
-    scenarios: [
-      {
-        id: 'garage',
-        code: 'SCENARIO 01',
-        tabLabel: {
-          en: 'Underground Garage & Logistics',
-          zh: '地下车库与园区通道',
-        },
-        title: {
-          en: '8 m – 10 m+ Multi-Lane Ramp Protection',
-          zh: '8m – 10m+ 地下车库坡道与物流仓储宽入口',
-        },
-        image: '/images/hero-flood-threshold.jpg',
-        caption: {
-          en: 'Continuous 10 m roll deployed across an underground facility ramp threshold during storm runoff.',
-          zh: '10 米标准整卷在地下设施入口坡道前迎水展开，前端平铺地裙受水压紧贴地面。',
-        },
-        specs: [
-          {
-            label: { en: 'Standard Roll Span', zh: '适用卷材规格' },
-            value: { en: '8 m / 10 m (Linkable)', zh: '8 米 / 10 米整卷（可串联延长）' },
-          },
-          {
-            label: { en: 'Deployment Crew & Time', zh: '布防人力与耗时' },
-            value: { en: '2 Duty Staff · 60s (20s unroll + 40s seal)', zh: '2 名值班员 · 60 秒（20s 铺展 + 40s 端封）' },
-          },
-          {
-            label: { en: 'Design Protection Head', zh: '设计静水防护高度' },
-            value: { en: '0.5 m Static Water · 4h Hold (Target)', zh: '0.5 米静水压 · 4 小时保持（设计目标）' },
-          },
-        ],
-        summary: {
-          en: 'Stored right beside the guard booth. Duty security unrolls the main barrier across the ramp top before runoff gathers—avoiding dozens of trips carrying rigid panels or sandbags.',
-          zh: '平时紧邻岗亭卷收存放，预警后现有安保人员沿坡道口一气呵成滚开并锁紧两端压紧接口，无需临时召集大批人手搬运沙袋。',
-        },
+    simulation3d: {
+      eyebrow: {
+        en: 'LIVE INTERACTIVE 3D WEBGL 2 DIGITAL TWIN · R12 8M STOREFRONT',
+        zh: '实时交互式 3D WebGL 2 数字孪生 · R12 8 米街铺防洪演示',
       },
-      {
-        id: 'commercial',
-        code: 'SCENARIO 02',
-        tabLabel: {
-          en: 'Commercial Streetfront',
-          zh: '商业临街店铺',
-        },
-        title: {
-          en: 'Compact Footprint for Narrow Urban Sidewalks',
-          zh: '适应狭窄人行道与玻璃门框的紧凑型临街封堵',
-        },
-        image: '/images/product-macro-weave.jpg',
-        caption: {
-          en: 'Macro detail: matte #081E2E hydrophobic industrial weave, #007870 load-transfer seam stitching, and elastomer ground seal.',
-          zh: '微距材质细节：哑光深海蓝高密疏水织物、深青绿承力缝线隔舱与底部高摩擦止水弹性密封层。',
-        },
-        specs: [
-          {
-            label: { en: 'Threshold Span', zh: '适用门幅宽度' },
-            value: { en: '2 m – 8 m Modular Roll', zh: '2 米 – 8 米门幅规格' },
-          },
-          {
-            label: { en: 'Deployment Crew & Time', zh: '布防人力与耗时' },
-            value: { en: '1–2 Staff · < 2–3 min Total', zh: '1–2 名店员 · < 2–3 分钟完成' },
-          },
-          {
-            label: { en: 'Civil Modification', zh: '门框土建改造需求' },
-            value: { en: 'Minimal / No Permanent Track Excavation', zh: '免开挖地面滑槽 · 压缩端封快速贴合' },
-          },
-        ],
-        summary: {
-          en: 'Unlike conventional water-inflated dams requiring 2 meters of sidewalk depth, Floodloom uses restrained internal baffles and a compact ground apron suited for tight streetfronts.',
-          zh: '告别传统柔性水坝动辄占用 2 米人行道前裙的弊端，通过织带隔舱约束与紧凑受压底裙，在狭窄街面即可稳固拦水。',
-        },
+      title: {
+        en: 'Watch Floodloom R12 unroll, lift with incoming floodwater, and lock 31 internal diaphragms in real time.',
+        zh: '实时观察 Floodloom R12 沿店面展开、随街侧积水自动抬升并张紧内部 31 片四孔隔片。',
       },
-      {
-        id: 'residential',
-        code: 'SCENARIO 03',
-        tabLabel: {
-          en: 'Residential Threshold',
-          zh: '住宅门槛与设备间',
-        },
-        title: {
-          en: 'Single-Person < 3 Min Emergency Doorway Seal',
-          zh: '单人 3 分钟内独立完成的住宅入户与机房门槛防护',
-        },
-        image: '/images/rd-04-fieldtest.jpg',
-        caption: {
-          en: 'Rapid threshold deployment and sidewall compression end-seal locking on wet concrete.',
-          zh: '湿滑混凝土入口处的快速展开与侧壁压缩端封锁紧实测。',
-        },
-        specs: [
-          {
-            label: { en: 'Handling Weight', zh: '单人操作重量' },
-            value: { en: '~5–10 kg Compact Roll (2.5 kg/m)', zh: '约 5–10 kg 轻量卷（2.5 kg/m）' },
-          },
-          {
-            label: { en: 'Deployment Crew & Time', zh: '布防人力与耗时' },
-            value: { en: '1 Person · < 3 min Ready', zh: '单人即可操作 · < 3 分钟完成密封' },
-          },
-          {
-            label: { en: 'Off-Season Storage', zh: '日常收纳体积' },
-            value: { en: 'Closet / Utility Corner Roll Bag', zh: '玄关柜或设备间角落竖立卷袋收纳' },
-          },
-        ],
-        summary: {
-          en: 'Weighing just 2.5 kg per meter, any homeowner or facility technician can carry, unroll, and clamp a doorway threshold barrier solo before midnight flash floods peak.',
-          zh: '每米仅约 2.5 kg 的轻量化柔性结构，普通住户或单名机房巡检员在夜间突发暴雨时也能轻松单人提拿、展开并锁定门框。',
-        },
+      subtitle: {
+        en: 'Drag to orbit 360°, scroll to zoom, switch across 6 cameras (including X-Ray baffle mode), scrub the 0–64s sequence, and click the inset cross-section to expand.',
+        zh: '支持 360° 拖动旋转、滚轮缩放、切换 6 组视角（含“透视”查看内部 31 片四孔隔片）、拖动时间轴及点击右下角动态剖面图放大。',
       },
-    ],
+      iframeUrl: '/demos/floodloom-r12-8m-storefront.html',
+      rigorBadge: {
+        en: 'CONCEPTUAL 3D MODEL · NON-MEASURED',
+        zh: '概念结构仿真 · 非实测数据',
+      },
+      activateButton: {
+        en: 'Enter Interactive 3D Control',
+        zh: '点击进入 3D 自由交互控制',
+      },
+      releaseButton: {
+        en: 'Release 3D Focus (Resume Page Scroll)',
+        zh: '退出 3D 聚焦（恢复页面滚动）',
+      },
+      fullscreenButton: {
+        en: 'Open Fullscreen 3D',
+        zh: '全屏打开 3D 演示',
+      },
+      specsBar: [
+        { label: { en: 'Simulated Span', zh: '模拟防线长度' }, value: { en: '8.0 m Continuous Roll (R12)', zh: '8.0 米一体卷材 (R12)' } },
+        { label: { en: 'Internal Diaphragms', zh: '内部隔片构型' }, value: { en: '31 Sculpted Baffles · 32 Intake Openings (250 mm)', zh: '31 片四孔隔片 · 32 处进水口（250 mm 节距）' } },
+        { label: { en: 'Final Frame Setting', zh: '末帧水位设定' }, value: { en: '51.4 cm Water Depth · 50 cm Point A Crest', zh: '街侧水深 51.4 cm · A 点高度 50 cm' } },
+      ],
+    },
+    cadShowcase: {
+      eyebrow: {
+        en: 'AUTHENTIC 3D CAD STRUCTURAL ASSEMBLY · R12 GEOMETRY',
+        zh: '真实 3D CAD 内部结构装配模型 · R12 定型构型',
+      },
+      title: {
+        en: 'Inside Floodloom: Outer Membrane, Buoyant Crest Float & Sculpted One-Piece Diaphragms.',
+        zh: '拆解真实结构：迎水主膜、前缘浮条与一体加强四孔柔性隔片。',
+      },
+      image: '/images/cad-diaphragm-model.png',
+      parts: [
+        {
+          id: 'float',
+          code: 'PART 01',
+          name: { en: 'Leading-Edge Buoyant Crest Float (~6.4 cm Ø)', zh: '前缘圆柱浮条（外径约 6.4 cm）' },
+          tag: { en: 'Water-Activated Automatic Lift', zh: '遇水浮力自动抬升上沿' },
+          desc: {
+            en: 'Mounted along the upstream intake lip (Point A), the slender cylindrical buoyant float rises immediately as floodwater enters beneath the roof membrane—raising the barrier crest to 50 cm without pumps or electricity.',
+            zh: '固定于迎水主膜前缘连接点 A，来水进入膜下开口后立即借助浮力带动上沿自动升起至 50 cm 高度，全程无需充气泵或外部电力。',
+          },
+        },
+        {
+          id: 'diaphragm',
+          code: 'PART 02',
+          name: { en: '31 Four-Hole Elliptical Internal Diaphragms', zh: '31 片四椭圆孔内部柔性隔片（250 mm 节距）' },
+          tag: { en: 'Lateral Water Flow + Vertical Load Restraint', zh: '横向四孔连通均衡水压 + 竖向拉紧约束' },
+          desc: {
+            en: 'Spaced at 250 mm pitch along the 8 m roll, each sculpted internal diaphragm connects the upper membrane to the ground apron. Four elliptical cutouts (H1–H4) allow lateral water equalization while transitioning from slack to taut under water lift.',
+            zh: '沿 8 米防线按 250 mm 节距排布，上下分别焊接连接主膜与底裙。四处椭圆开孔 (H1–H4) 既保留水流横向均压通道，又在水位升高时由松弛转为张紧，精准锁定 50 cm 截面对角姿态。',
+          },
+        },
+        {
+          id: 'reinforcement',
+          code: 'PART 03',
+          name: { en: 'One-Piece Wavy Reinforcement & Lower Weld Relief', zh: '一体连续波浪加强层与下焊缝应力释放构型' },
+          tag: { en: 'R08–R12 FEA Breakthrough (-82.3% Peak Stress)', zh: 'R08–R12 力学优化核心（峰值应力降 82.3%）' },
+          desc: {
+            en: 'Replacing seven discrete patches (R07) with a continuous one-piece contoured reinforcement layer around all four elliptical holes and lower weld end E eliminated localized tear hotspots across 100+ roll-up cycles.',
+            zh: '将 R07 的七块独立补丁升级为环绕四孔与焊缝端 E 的一体连续波浪形加强贴片，结合 R10–R12 开孔及下焊缝末端优化，彻底消除局部撕裂应力集中。',
+          },
+        },
+        {
+          id: 'membrane',
+          code: 'PART 04',
+          name: { en: 'Continuous Outer Membrane, Ground Apron & Replaceable Wear Base', zh: '一体防水主膜、水压底裙与可替换底部耐磨层' },
+          tag: { en: 'Hydrostatic Ground Pinning + Modular Renewal', zh: '洪水自重压紧底裙 + 易损件独立更换' },
+          desc: {
+            en: 'Floodwater fills the internal wedge chamber and presses directly downward on the bottom ground apron, converting water weight into ground friction and micro-sealing. Sacrificial bottom wear strips & end-seals replace modularly like water filters.',
+            zh: '来水涌入楔形腔体后直接向下压紧底裙，将洪水自身重力转化为贴地密封力与抗滑摩擦力；底部高频接触磨损层与端封胶条采用类滤芯式可拆卸替换设计。',
+          },
+        },
+      ],
+    },
     simulator: {
       eyebrow: {
-        en: 'INTERACTIVE DEPLOYMENT EFFICIENCY SIMULATION (10 M ENTRANCE)',
-        zh: '交互式 180 秒暴雨预警布防效率推演（以 10 米宽标准入口为基准）',
+        en: 'RECESSED COMMAND CONSOLE · 180-SECOND FLASH-FLOOD COUNTDOWN',
+        zh: '交互式应急推演台 · 180 秒暴雨预警布防对比（10 米入口基准）',
       },
       title: {
         en: '3-Minute Storm Countdown: Floodloom vs. 197 Sandbags',
         zh: '黄金 3 分钟倒计时：Floodloom 对比 197 袋传统沙袋',
       },
       note: {
-        en: 'Drag time markers or run simulation to compare 10 m threshold completion under urgent flash-flood alert.',
-        zh: '点击时间节点或播放模拟，直观对比突发暴雨预警下 10 米宽入口的封堵完成度。',
+        en: 'Select storm checkpoints or launch real-time countdown to contrast entrance sealing speed against rising water.',
+        zh: '切换预警时间节点或点击“运行推演”，直观对比 10 米宽入口在积水漫来前的封堵完成度。',
       },
       checkpoints: [
         {
           seconds: 20,
-          label: { en: '00:20 — Unroll Phase', zh: '00:20 — 主防线连续铺开' },
+          waterCm: 14,
+          label: { en: '00:20 — Continuous Unroll Complete', zh: '00:20 — 10 米主防线连续铺开' },
           floodloomPct: 55,
           sandbagPct: 2,
           floodloomStatus: {
-            en: '10 m continuous roll fully unrolled flat across threshold; ground apron aligned.',
-            zh: '10 米整卷防洪毯已沿入口全线平铺展开，迎水底裙就位。',
+            en: '10 m continuous roll unrolled flat across threshold; intake apron aligned toward oncoming runoff.',
+            zh: '10 米整卷防洪毯已沿入口全线平铺展开，迎水开口与底裙就位。',
           },
           sandbagStatus: {
-            en: '4–6 crew unlocking sand storage room and staging empty bags & shovels (~4 / 197 bags).',
-            zh: '4–6 人刚打开物资库搬运空袋与铁锹，仅码放约 4 / 197 袋。',
+            en: '4–6 crew unlocking storage & staging empty bags (~4 / 197 bags placed).',
+            zh: '4–6 人刚搬出空袋与沙料，仅码放约 4 / 197 袋。',
           },
         },
         {
           seconds: 60,
-          label: { en: '01:00 — Full 10m Seal (Target)', zh: '01:00 — 10 米防线端封合龙（目标）' },
+          waterCm: 32,
+          label: { en: '01:00 — Full 10 m End-Seal Locked (Target)', zh: '01:00 — 10 米防线端封合龙（设计目标）' },
           floodloomPct: 100,
           sandbagPct: 5,
           floodloomStatus: {
-            en: '100% READY (20s unroll + 40s end-seal anchoring). Buoyant crest primed for incoming water.',
-            zh: '100% 部署完毕（20s 连续铺展 + 40s 端封锚定），浮力上脊进入迎水自抬升待命状态。',
+            en: '100% READY (20s unroll + 40s end-seal anchoring). Buoyant float & 4-hole diaphragms auto-rise as water hits.',
+            zh: '100% 部署完毕（20s 连续铺展 + 40s 端封锚定），浮条与四孔隔片随来水自动抬升锁定。',
           },
           sandbagStatus: {
-            en: 'First wheelbarrow trip reaches entrance (~10 / 197 bags placed; 95% of threshold still exposed).',
-            zh: '首车沙袋刚运抵入口（约完成 10 / 197 袋，95% 门幅仍处于敞开进水风险中）。',
+            en: 'First wheelbarrow reaches doorway (~10 / 197 bags; 95% of entrance completely open to rising water).',
+            zh: '首车沙袋刚推到门口（仅约 10 / 197 袋，95% 门幅仍完全暴露于涨水风险中）。',
           },
         },
         {
           seconds: 180,
-          label: { en: '03:00 — Single-Person Doorway / Sandbag Lag', zh: '03:00 — 单人住宅封堵完毕 / 沙袋严重滞后' },
+          waterCm: 50,
+          label: { en: '03:00 — Surge Peak (50 cm) · Solo Doorway Sealed', zh: '03:00 — 洪峰抵近 (50 cm) · 单人住宅亦已封堵' },
           floodloomPct: 100,
           sandbagPct: 12,
           floodloomStatus: {
-            en: '10 m garage team already evacuated indoors; even a solo resident (< 3 min) has finished doorway sealing.',
-            zh: '10 米车库值班员已安全撤回室内；即便单人住宅/商铺门槛（< 3 min）也已完成全部密封。',
+            en: '10 m ramp crew safely indoors; even a solo resident (< 3 min) has sealed a home or storefront threshold.',
+            zh: '10 米车库值班员已安全撤离；即便单人住宅/商铺门槛（< 3 min）也已完成全部密封。',
           },
           sandbagStatus: {
-            en: 'Only ~23 / 197 bags stacked (< 12%). Flash-flood runoff breaches the unsealed gap.',
-            zh: '仅堆筑约 23 / 197 袋（不足 12%），地面径流已从敞口处涌入地下空间。',
+            en: 'Only ~23 / 197 bags stacked (< 12%). Surge breaches the unfinished gap and floods basement/interior.',
+            zh: '仅堆筑约 23 / 197 袋（不足 12%），洪峰从敞口涌入地下室与室内。',
           },
         },
       ],
@@ -584,19 +654,19 @@ export const siteConfig = {
     },
   },
 
-  // 6. Section 04 — First-Principles Innovation & Modular Consumable Core
+  // 6. Section 04 — First-Principles Innovation (Interactive 3-Stage Mechanics Theater)
   innovation: {
     indexLabel: {
       en: '04 — FIRST-PRINCIPLES INNOVATION',
       zh: '04 — 第一性原理与核心结构创新',
     },
     title: {
-      en: 'Use the flood’s own weight to seal the ground—not brute human mass.',
-      zh: '用洪水自身的静水压力锁死地面，而非靠人力搬运吨级重物。',
+      en: 'Turn the flood’s own weight into sealing force—not brute human mass.',
+      zh: '借洪水自身重力锁死地面，彻底告别人力硬抗。',
     },
     thesis: {
-      en: 'Traditional sandbags fight water horizontally using dead weight hauled by humans. Floodloom decomposes flood defense to first principles: let water buoyancy lift the crest while vertical hydrostatic pressure pins a flexible apron tightly to the pavement.',
-      zh: '传统防洪依赖人力搬运沙土重物去硬抗水平推力。Floodloom 回归防洪第一性原理：借来水浮力自动抬升上沿，同时将洪水自身的垂直静水压转化为底裙对地面的严密压紧力。',
+      en: 'Instead of fighting water horizontally with tons of hauled sand, Floodloom opens its intake lip to oncoming water: buoyancy raises the upper crest to 50 cm while internal water fills the wedge chamber, pressing the bottom apron tightly onto pavement as 31 four-hole diaphragms lock the geometry.',
+      zh: '不再靠人海搬运吨级沙袋硬抗水平水推力。Floodloom 迎水开口主动纳水：浮条随水位自动抬升至 50 cm，进入腔体的洪水自身重量将底裙死死压贴地面，内部 31 片四孔隔片受拉张紧锁定结构几何形态。',
     },
     steps: [
       {
@@ -617,14 +687,14 @@ export const siteConfig = {
       },
       {
         step: 'STEP 02',
-        timing: { en: '20s – 60s & Water Arrival', zh: '20 秒 – 60 秒及来水自激阶段' },
+        timing: { en: '20s – 60s & Incoming Surge', zh: '20 秒 – 60 秒及洪水自激成坝' },
         title: {
-          en: 'Compression End-Sealing & Hydrostatic Self-Stabilization',
-          zh: '40 秒端封压紧 + 浮力抬升与底裙水压自稳',
+          en: 'End-Seal Anchoring, Buoyant Lift & 4-Hole Diaphragm Tensioning',
+          zh: '40 秒端封压紧 + 浮条抬升与四孔隔片张紧自稳',
         },
         mechanism: {
-          en: 'Operators lock both compression end-seal interfaces in 40s. As water arrives, integrated buoyant segments automatically lift the leading crest while water weight presses the forward ground apron firmly into pavement micro-textures, stabilized by internal tensile webbing baffles.',
-          zh: '40 秒内锁紧两端受力压紧式端封接口。积水涌来时，前缘浮力脊随水位自动抬升拦水，洪水重力则将平铺底裙死死压紧在地面微纹理上，内部高强织带与隔舱均匀传递膜面载荷。',
+          en: 'Operators lock both compression end-seals in 40s. When floodwater enters the upstream intake openings, the ~6.4 cm buoyant float lifts Point A to 50 cm, hydrostatic weight pins the ground apron, and the 31 sculpted 4-hole diaphragms tension uniformly across the full span.',
+          zh: '40 秒内锁紧两端受力压紧式端封接口。积水涌入迎水口后，约 6.4 cm 浮条带动前缘 A 点自动抬升至 50 cm，水重垂直压紧底裙防滑止渗，内部 31 片四孔优化隔片由松弛转为均匀张紧承力。',
         },
         keyMetric: {
           en: '0.5 m Static Head · 4h Hold (≤ 0.5 L/min·m Target)',
@@ -635,12 +705,12 @@ export const siteConfig = {
         step: 'STEP 03',
         timing: { en: 'Post-Storm Turnaround', zh: '退水卷收与跨汛期循环维护' },
         title: {
-          en: 'Rinse, Re-Coil & Filter-Style Modular Seal Renewal',
+          en: 'Drain, Re-Coil & Filter-Style Modular Wear Renewal',
           zh: '快速卷收复位 + 类滤芯式易损密封件独立替换',
         },
         mechanism: {
-          en: 'Once floodwater recedes, Floodloom drains, wipes clean, and coils back into its storage bag. High-abrasion bottom contact strips and end-seal gaskets detach and swap independently—preserving the structural textile body across 100+ deployments.',
-          zh: '退水后冲洗拭干即可重新卷收待命。针对长期与粗糙地面摩擦的底部止水磨损条及端部密封胶垫，采用模块化可拆卸设计——磨损或老化后仅需像更换净水器滤芯一样单独替换耗材，主体织物寿命延长至百次以上。',
+          en: 'Once floodwater recedes, Floodloom drains flat, wipes clean, and coils back into its storage bag. Sacrificial bottom wear strips and compression end gaskets detach and swap independently—preserving the structural textile body across 100+ deployments.',
+          zh: '退水后放平冲洗拭干即可重新卷收待命。针对长期与粗糙地面摩擦的底部止水磨损条及端部密封胶垫，采用模块化可拆卸设计——磨损后像更换净水器滤芯一样单独替换，主体寿命延长至百次以上。',
         },
         keyMetric: {
           en: '100+ Reuse Cycles (Design Target) · Modular Wear Parts',
@@ -650,7 +720,7 @@ export const siteConfig = {
     ],
     modularSpotlight: {
       eyebrow: {
-        en: 'SUSTAINABLE HARDWARE ARCHITECTURE',
+        en: 'SUSTAINABLE HARDWARE ARCHITECTURE & IP PROTECTION',
         zh: '可持续硬件架构与知识产权保护',
       },
       modularTitle: {
@@ -658,200 +728,213 @@ export const siteConfig = {
         zh: '主体长效耐用 + 密封磨损件模块化替换',
       },
       modularBody: {
-        en: 'Rough concrete and asphalt inevitably abrade ground-contact surfaces over repeated storms. Instead of discarding a full 10-meter barrier, Floodloom isolates ground friction and abutment compression into replaceable sacrificial seal strips and end gaskets—maximizing lifecycle reliability while minimizing material waste.',
-        zh: '粗糙混凝土与沥青路面在多次布防中不可避免会磨损接地部位。Floodloom 将高频受磨的底裙止水接触层与端部压缩密封件独立为标准化可替换模块，避免因局部磨损报废整条 10 米主防线，兼具长期工程可靠性与环保减废价值。',
+        en: 'Rough concrete and asphalt inevitably abrade ground-contact surfaces over repeated storms. Instead of discarding a full 10-meter barrier, Floodloom isolates ground friction and abutment compression into replaceable sacrificial seal strips and end gaskets—maximizing lifecycle reliability while minimizing waste.',
+        zh: '粗糙混凝土与沥青路面在多次布防中不可避免会磨损接地部位。Floodloom 将高频受磨的底裙止水接触层与端部压缩密封件独立为标准化可替换模块，避免因局部磨损报废整条主防线，兼具长期工程可靠性与环保减废价值。',
       },
       ipTitle: {
-        en: 'Patent Pending · Proprietary Structural & Sealing Design',
-        zh: 'Patent Pending · 专有受力压紧端封与耐折叠止水架构',
+        en: 'Patent Pending · Sculpted Diaphragm & Compression End-Seal Design',
+        zh: 'Patent Pending · 一体加强四孔隔片与受拉压紧端封构型',
       },
       ipBody: {
-        en: 'Protectable intellectual property centers on our tension-maintained compression end-seal joint, multi-cycle crease-resistant water-stop architecture, and quick-swap wear-layer interface. Specific manufacturing tolerances, lamination parameters, and assembly sequences are safeguarded as confidential trade know-how.',
-        zh: '核心知识产权围绕“膜面受拉时仍保持侧向压紧的端部密封接口”、“百次卷收折痕止水结构”及“快拆式地面磨损密封层”构建保护壁垒。具体加工公差、复合层压工艺参数与止水装配顺序作为团队核心技术机密不予公开披露。',
+        en: 'Protectable intellectual property centers on our R12 contoured one-piece 4-hole diaphragm reinforcement, tension-maintained compression end-seal joint, and quick-swap wear-layer interface. Specific manufacturing tolerances, coating chemistry, and weld process sequences remain confidential.',
+        zh: '核心知识产权围绕 R12 一体连续波浪加强四孔隔片构型、受拉保压端部密封接口及快拆地面磨损层构建保护壁垒。具体加工公差、疏水复合配方及热合止水工艺参数作为核心机密不予公开披露。',
       },
     },
   },
 
-  // 7. Section 05 — Technology Macro 4-Layer Cross-Section & 35mm R&D Validation Wall
+  // 7. Section 05 — Structural Mechanics & FEA Optimization Lab (Real R04 -> R12 Data!)
   technology: {
     indexLabel: {
-      en: '05 — MACRO ENGINEERING & R&D VALIDATION',
-      zh: '05 — 宏观四层工程结构与研发验证闭环',
+      en: '05 — STRUCTURAL MECHANICS & FEA OPTIMIZATION LAB',
+      zh: '05 — 真实有限元 (FEA) 隔片力学分析与迭代验证',
     },
     title: {
-      en: 'Four-layer macro composite structure, validated from CAD to floodwater.',
-      zh: '四层宏观复合协同架构，历经从图纸到实景积水的工程闭环。',
+      en: 'Eight structural revisions (R04 → R12). Peak diaphragm stress cut by 82.3%.',
+      zh: '历经 R04 至 R12 八轮有限元力学迭代，隔片峰值应力骤降 82.3%。',
     },
-    confidentialityNotice: {
-      en: 'PUBLIC DISCLOSURE BOUNDARY: Diagram depicts macro physical layers and load-transfer geometry only. Proprietary coating formulations, welding tolerances, and internal sealing sequence parameters are withheld.',
-      zh: '公开技术披露说明：本剖面图仅展示宏观物理结构层级与力学协同机制；核心疏水复合配方、热合公差及内部止水工艺参数受商业保密保护未予展示。',
+    subtitle: {
+      en: 'Every opening shape, reinforcement patch, and lower weld termination inside Floodloom was systematically engineered through 2D plane-stress finite element analysis (mesh refined from 4.0 mm down to 2.2 mm).',
+      zh: 'Floodloom 内部每一处开孔形状、加强贴片路径与下焊缝末端，均经过严格的二维平面应力有限元分析（网格精度由 4.0 mm 逐步加密至 2.2 mm，10 mm 半径面积加权平均）定量迭代优化。',
     },
-    layers: [
+    feaSummaryKpis: [
       {
-        id: 'layer-01',
-        code: 'LAYER 01',
-        shortName: {
-          en: 'Abrasion-Resistant Hydrophobic Shield',
-          zh: '表层耐磨疏水抗撕裂护面',
-        },
-        roleTag: {
-          en: 'Debris Impact & Surface Water Shedding',
-          zh: '抵御漂浮物冲击 · 疏水快干易卷收',
-        },
-        description: {
-          en: 'High-denier matte marine-navy (#081E2E) woven industrial outer fabric resists floating urban debris puncture, UV aging, and abrasion while shedding muddy surface water for rapid post-flood drying and compact re-coiling.',
-          zh: '采用高旦数哑光深海蓝高密工业编织护面，具备优异的抗穿刺、抗撕裂与耐候性能，有效抵御城市积水中的树枝杂物冲击，同时表面疏水易清洁，便于退水后快速擦干卷收。',
-        },
-        engineeringSpec: {
-          en: 'High-tensile ripstop woven industrial matrix · Rapid surface runoff',
-          zh: '高强防撕裂工业编织基布 · 低吸水率快速干燥表层',
-        },
+        label: { en: 'Vertical Tension Peak Ratio', zh: '均匀竖向受拉峰值应力比' },
+        before: '8.43',
+        after: '1.493',
+        delta: '-82.3%',
+        note: { en: 'R04 (3 slots) → R12 (4 elliptical + one-piece rib)', zh: 'R04 (三孔) → R12 (四椭圆孔 + 一体加强层)' },
       },
       {
-        id: 'layer-02',
-        code: 'LAYER 02',
-        shortName: {
-          en: 'Buoyant Crest & Baffled Load-Transfer Core',
-          zh: '前缘自浮抬升脊与织带隔舱承压核',
-        },
-        roleTag: {
-          en: 'Self-Rising Crest + Hydrostatic Membrane Restraint',
-          zh: '来水浮力自抬升 · 均匀传递 0.5m 静水载荷',
-        },
-        description: {
-          en: 'Closed-cell buoyant leading segments lift the upper barrier edge automatically upon water contact, while internal high-tensile deep-teal (#007870) webbing straps and baffled partitions transfer hydrostatic load down to the anchored apron without excessive forward footprint.',
-          zh: '上沿内置闭孔浮力单元，遇水即自动抬升形成挡水脊；内部高强深青绿承力织带与立体隔舱结构协同约束膜面形变，将 0.5 米静水推力稳定传导至底裙，大幅缩减前置占地深度。',
-        },
-        engineeringSpec: {
-          en: '0.5 m static head geometry · Restrained compact apron profile',
-          zh: '0.5m 静水压几何约束设计 · 免 2 米长前裙紧凑构型',
-        },
+        label: { en: '25% Upstream Pull Peak Ratio', zh: '斜拉工况（+25% 上游拉力）峰值' },
+        before: '12.47',
+        after: '2.425',
+        delta: '-80.6%',
+        note: { en: 'Combined vertical + lateral flood drag loading', zh: '叠加 25% 迎水侧水平拖曳力复合工况' },
       },
       {
-        id: 'layer-03',
-        code: 'LAYER 03',
-        shortName: {
-          en: 'High-Friction Hydrostatic Skirt & Replaceable Wear Strip',
-          zh: '水压自锁高摩擦底裙与可替换止水磨损层',
-        },
-        roleTag: {
-          en: 'Ground Micro-Sealing + Modular Consumable',
-          zh: '水重压紧密封微缝隙 · 模块化独立更换',
-        },
-        description: {
-          en: 'Positioned beneath incoming water, the compliant elastomer-backed ground skirt converts vertical hydrostatic weight into downward sealing pressure and anti-slip friction across concrete or tile—engineered as a modular replaceable wear consumable.',
-          zh: '平铺于迎水侧底部的柔性高摩擦止水裙边，利用上方积水自身重力紧贴混凝土或石材地面的微小凹凸纹理以阻断底渗与滑移；底部高频接触磨损条支持模块化独立拆卸更换。',
-        },
-        engineeringSpec: {
-          en: 'Target seepage ≤ 0.5 L/min·m · Quick-swap sacrificial wear interface',
-          zh: '目标漏水率 ≤ 0.5 L/min·m · 快拆式可替换底部磨损密封条',
-        },
-      },
-      {
-        id: 'layer-04',
-        code: 'LAYER 04',
-        shortName: {
-          en: 'Tension-Tight Compression End-Seal & Roll Interlock',
-          zh: '受拉保压端部密封锁扣与多卷串联接口',
-        },
-        roleTag: {
-          en: '40s Wall Abutment Seal & Multi-Roll Extension',
-          zh: '40 秒侧墙压紧收口 · 支持超宽入口多卷延长',
-        },
-        description: {
-          en: 'Where most flexible barriers leak—the two vertical wall ends—Floodloom uses a mechanical compression end-seal interface designed to stay tightly pressed against doorjambs or adjacent rolls even when the main membrane bows under water tension.',
-          zh: '针对柔性挡水产品最易漏水的两侧墙体收口痛点，设计在膜面受水拉紧时仍能保持侧向压紧力的端部密封锁紧机构（40 秒完成两端锚定），并支持标准接口多卷串联覆盖超宽通道。',
-        },
-        engineeringSpec: {
-          en: '40s dual-end anchoring · Modular roll-to-roll extension compatibility',
-          zh: '40 秒双端快速锁紧 · 标准化多卷连接延长接口',
-        },
+        label: { en: 'Lower Weld End E Stress Ratio', zh: '下焊缝末端 E 应力集中系数' },
+        before: '8.43',
+        after: '0.78',
+        delta: '-90.7%',
+        note: { en: 'Eliminated weld-tip tearing failure mode (< 1.0 nominal)', zh: '彻底消除下焊缝末端起裂风险（降至名义应力以下）' },
       },
     ],
-    rdWallTitle: {
-      en: 'ITERATION & VALIDATION WALL · 35MM ENGINEERING EVIDENCE',
-      zh: '研发历程验证墙 · 从图纸到实测的持续工程迭代',
+    // Exact convergence curve data points from the 6 real FEA sheets (R04 -> R12)
+    feaCurvePoints: [
+      { rev: 'R04', vertical: 8.43, pull: 12.47, stageIdx: 0 },
+      { rev: 'R05', vertical: 2.62, pull: 4.39, stageIdx: 0 },
+      { rev: 'R06', vertical: 2.16, pull: 3.53, stageIdx: 1 },
+      { rev: 'R07', vertical: 1.99, pull: 3.31, stageIdx: 2 },
+      { rev: 'R08', vertical: 1.75, pull: 2.91, stageIdx: 3 },
+      { rev: 'R09', vertical: 1.70, pull: 2.82, stageIdx: 4 },
+      { rev: 'R10', vertical: 1.66, pull: 2.69, stageIdx: 4 },
+      { rev: 'R11', vertical: 1.622, pull: 2.605, stageIdx: 5 },
+      { rev: 'R12', vertical: 1.493, pull: 2.425, stageIdx: 5 },
+    ],
+    feaRevisions: [
+      {
+        id: 'r04-r05',
+        code: 'STAGE 01',
+        fromRev: 'R04',
+        toRev: 'R05',
+        image: '/images/fea-01-r04-r05.png',
+        meshSize: '4.0 mm nominal mesh',
+        title: {
+          en: 'R04 → R05 · 3 Openings to 4 Openings + Rear Reinforcement',
+          zh: 'R04 → R05 · 三孔升级四孔并增设后缘加强贴片',
+        },
+        verticalChange: '8.43 → 2.62 (-68.9%)',
+        pullChange: '12.47 → 4.39 (-64.8%)',
+        weldEndChange: 'E: 8.43 → 2.41 (-71.4%)',
+        insight: {
+          en: 'In original 3-opening R04, stress concentrated dangerously at lower weld end E (8.43 vertical / 12.47 inclined). Rebalancing load paths into 4 openings with rear-corner patch reinforcement slashed peak stress by ~70% in one step.',
+          zh: '初代三孔构型 R04 在下焊缝末端 E 出现极高应力集中（竖向 8.43 / 斜拉 12.47）。改为四孔均载布局并在下游角部引入补强后，峰值应力一步暴降约 70%。',
+        },
+      },
+      {
+        id: 'r05-r06',
+        code: 'STAGE 02',
+        fromRev: 'R05',
+        toRev: 'R06',
+        image: '/images/fea-02-r05-r06.png',
+        meshSize: '4.0 mm nominal mesh',
+        title: {
+          en: 'R05 → R06 · Revised Diaphragm Ligament Proportions',
+          zh: 'R05 → R06 · 隔片韧带宽度与开孔间距重构',
+        },
+        verticalChange: '2.62 → 2.16 (-17.6%)',
+        pullChange: '4.39 → 3.53 (-19.6%)',
+        weldEndChange: 'E: 2.41 → 1.75 (-27.4%)',
+        insight: {
+          en: 'Tuning diaphragm bridge proportions and boundary patch geometry equalized tension across H2, H3, and H4 ligaments (2.14 / 2.16 / 2.12), pulling downstream pull peak down from 4.39 to 3.53.',
+          zh: '重新分配四孔间承力韧带宽度并优化边缘补强轮廓，使 H2/H3/H4 竖向应力高度均衡（2.14 / 2.16 / 2.12），斜拉工况峰值从 4.39 降至 3.53。',
+        },
+      },
+      {
+        id: 'r06-r07',
+        code: 'STAGE 03',
+        fromRev: 'R06',
+        toRev: 'R07',
+        image: '/images/fea-03-r06-r07.png',
+        meshSize: '4.0 mm nominal mesh',
+        title: {
+          en: 'R06 → R07 · Straight Slots to Smooth Elliptical Openings',
+          zh: 'R06 → R07 · 跑道槽孔升级为流畅椭圆开孔',
+        },
+        verticalChange: '2.16 → 1.99 (-7.9%)',
+        pullChange: '3.53 → 3.31 (-6.2%)',
+        weldEndChange: 'E: 1.75 → 1.67 (-4.6%)',
+        insight: {
+          en: 'Replacing straight-sided stadium slots with continuous-curvature elliptical openings eliminated corner curvature discontinuities, breaking below the 2.0 vertical stress-ratio threshold (1.99).',
+          zh: '以连续曲率的椭圆开孔替代直边跑道孔，消除圆角过渡处的曲率突变，竖向峰值应力比首次突破 2.0 关口（降至 1.99）。',
+        },
+      },
+      {
+        id: 'r07-r08',
+        code: 'STAGE 04',
+        fromRev: 'R07',
+        toRev: 'R08',
+        image: '/images/fea-04-r07-r08.png',
+        meshSize: '4.0 mm nominal mesh',
+        title: {
+          en: 'R07 → R08 · Seven Separate Patches to One-Piece Reinforcement',
+          zh: 'R07 → R08 · 七片分散补丁升级为一体连续波浪加强层',
+        },
+        verticalChange: '1.99 → 1.75 (-12.1%)',
+        pullChange: '3.31 → 2.91 (-12.1%)',
+        weldEndChange: 'E: 1.67 → 1.17 (-29.9%)',
+        insight: {
+          en: 'Unifying seven separate reinforcement patches into a single continuous wavy reinforcement layer eliminated inter-patch step transitions, cutting vertical peak to 1.75 and slashing weld-end E stress nearly 30%.',
+          zh: '将七块独立加强贴片合并为一体连续波浪轮廓加强层，彻底消除贴片交界处的刚度阶跃，斜拉峰值首次跌破 3.0（降至 2.91），焊缝端 E 应力再降近 30%。',
+        },
+      },
+      {
+        id: 'r09-r10',
+        code: 'STAGE 05',
+        fromRev: 'R09',
+        toRev: 'R10',
+        image: '/images/fea-05-r09-r10.png',
+        meshSize: '2.8 mm refined mesh',
+        title: {
+          en: 'R09 → R10 · Fold-Back Relief & Finer 2.8 mm Mesh Check',
+          zh: 'R09 → R10 · 折边释放优化与 2.8 mm 细化网格复核',
+        },
+        verticalChange: '1.70 → 1.66 (-2.4%)',
+        pullChange: '2.82 → 2.69 (-4.6%)',
+        weldEndChange: 'E: 1.01 → 0.97 (Below 1.0)',
+        insight: {
+          en: 'Refining FEA resolution to 2.8 mm nominal mesh and tuning fold-back relief geometry brought lower weld end E below nominal tensile stress (0.97) while harmonizing H1–H4 peaks (1.66 / 1.62 / 1.60 / 1.48).',
+          zh: '网格进一步加密至 2.8 mm 并优化折边与开孔应力释放区，使下焊缝端点 E 竖向应力比首次低于 1.0 名义基准（0.97），四孔峰值分布趋于完美均衡。',
+        },
+      },
+      {
+        id: 'r11-r12',
+        code: 'STAGE 06 · FINAL',
+        fromRev: 'R11',
+        toRev: 'R12',
+        image: '/images/fea-06-r11-r12.png',
+        meshSize: '2.2 mm fine mesh · 3 load cases',
+        title: {
+          en: 'R11 → R12 · Final Openings, Lower Weld & Graded Flood Load Proof',
+          zh: 'R11 → R12 · 终版开孔与下焊缝定型 + 三工况梯度载荷验证',
+        },
+        verticalChange: '1.622 → 1.493 (-8.0%)',
+        pullChange: '2.605 → 2.425 (-6.9%)',
+        weldEndChange: 'E: 0.93 → 0.78 (-16.1%)',
+        gradedNote: {
+          en: 'Case 03 Graded Load + 25% Upstream Pull: Peak 2.997 → 2.790 (E zone 2.89 → 2.60)',
+          zh: '新增工况 03（向后递增梯度水压 + 25% 上游拉拽）：峰值由 2.997 降至 2.790（E 区 2.89 → 2.60）',
+        },
+        insight: {
+          en: 'Verified at high-precision 2.2 mm mesh across 3 load cases—including graded load increasing toward the rear—R12 achieves a 1.493 vertical peak and 0.78 lower weld end E ratio, completing an 82.3% overall stress reduction from R04.',
+          zh: '在 2.2 mm 高精度网格下通过全部 3 组严苛载荷工况（含向后递增的真实梯度水压工况），R12 最终将竖向峰值锁定在 1.493、下焊缝端 E 压低至 0.78，较 R04 累计降幅高达 82.3%。',
+        },
+      },
+    ] as FeaRevisionItem[],
+    confidentialityNotice: {
+      en: 'ENGINEERING RIGOR & DISCLOSURE BOUNDARY: 2D plane-stress FEA reports dimensionless principal tensile stress ratios (area-weighted over 10 mm radius; fully bonded layers; excludes weld peeling and dynamic flood impact). Proprietary coating formulations, welding tolerances, and internal sealing parameters remain confidential.',
+      zh: '工程严谨性与保密声明：以上二维平面应力有限元结果展示无量纲主拉应力比（10 mm 半径面积加权平均，假定完全贴合，不含焊缝剥离与动态波浪冲击模型）。核心疏水配方、热合公差及止水工艺参数受商业保密保护未予披露。',
     },
-    simulation3d: {
-      eyebrow: {
-        en: 'INTERACTIVE 3D WEBGL 2 SIMULATION · R12 8M STOREFRONT',
-        zh: '交互式 3D WebGL 2 场景模拟 · R12 8 米街铺防洪演示',
-      },
-      title: {
-        en: 'Explore the 8-meter R12 storefront deployment & internal baffle mechanics in real-time 3D.',
-        zh: '实时 3D 交互体验：8 米 R12 临街商铺防洪毯展开与四孔隔片自稳机制。',
-      },
-      subtitle: {
-        en: 'Drag to orbit, scroll to zoom, switch across 6 camera angles (including X-Ray baffle view), scrub the water-rise timeline, and click the inset cross-section to expand.',
-        zh: '支持鼠标拖动旋转、滚轮缩放、切换 6 组机位（含透视内部 31 片四孔隔片视角）、拖动时间轴观察浮条随水位抬升，并可点击右下角剖面图放大查看。',
-      },
-      iframeUrl: '/demos/floodloom-r12-8m-storefront.html',
-      rigorBadge: {
-        en: 'CONCEPTUAL 3D MODEL · NON-MEASURED',
-        zh: '概念结构仿真 · 非实测数据',
-      },
-      activateButton: {
-        en: 'Click to Orbit & Control 3D Scene',
-        zh: '点击激活 3D 交互视角控制',
-      },
-      releaseButton: {
-        en: 'Lock Scroll (Exit 3D Focus)',
-        zh: '退出交互聚焦（恢复页面滚动）',
-      },
-      fullscreenButton: {
-        en: 'Open Fullscreen 3D',
-        zh: '全屏打开 3D 演示',
-      },
-      specsBar: [
-        { label: { en: 'Simulated Span', zh: '模拟防线长度' }, value: { en: '8.0 m Continuous Roll (R12)', zh: '8.0 米一体卷材 (R12)' } },
-        { label: { en: 'Internal Architecture', zh: '内部隔舱构型' }, value: { en: '31 Baffles · 32 Intake Openings (250 mm pitch)', zh: '31 片四孔隔片 · 32 处迎水口（250 mm 节距）' } },
-        { label: { en: 'Final Frame Setting', zh: '末帧工况设定' }, value: { en: '51.4 cm Water Depth · 50 cm Crest Point A', zh: '街侧水深 51.4 cm · A 点抬升高度 50 cm' } },
-      ],
-    },
-    rdWallSubtitle: {
-      en: 'Documenting our four-stage closed-loop engineering process (slots pre-configured for continuous real-photo updates).',
-      zh: '完整记录从结构建模、样机试制到静水压与户外实景迭代的四步工程验证闭环。',
-    },
-    rdStages: [
+    macroLayers: [
       {
-        code: 'R&D 01',
-        phase: { en: 'CAD & Hydrostatic Geometry', zh: 'CAD 结构建模与静水力学几何设计' },
-        image: '/images/rd-01-sketch.jpg',
-        metricBadge: { en: 'Apron-to-Crest Load Ratio Optimized', zh: '底裙与浮力脊载荷传递比建模优化' },
-        summary: {
-          en: 'Modeled membrane tension vectors, webbing restraint angles, and flat apron contact width to hold 0.5 m static head without needing a 2 m forward apron.',
-          zh: '针对 0.5 米静水压工况进行膜面张力矢量、织带约束角度与底裙接地宽度计算，在保证抗滑移安全系数下大幅压缩前裙纵深。',
-        },
+        code: 'LAYER 01',
+        name: { en: 'Hydrophobic Outer Membrane', zh: '表层耐磨疏水防水主膜' },
+        spec: { en: 'Debris impact resistance · Rapid post-flood wipe-dry & compact re-coiling', zh: '抵御漂浮物冲击 · 疏水快干便于退水卷收' },
       },
       {
-        code: 'R&D 02',
-        phase: { en: 'Material Cutting & Seam Encapsulation', zh: '高密织物裁切、隔舱封装与样机试制' },
-        image: '/images/rd-02-fabrication.jpg',
-        metricBadge: { en: '2 m Scale Prototype & 20-min Cut Cycle', zh: '2 米验证样机试制与止水接缝工艺打样' },
-        summary: {
-          en: 'Fabricated multi-layer woven textile prototypes, testing seam water-tightness after repeated tight coiling and verifying modular bottom wear-strip attachment.',
-          zh: '完成 2 米级功能样机裁切、浮条套管封装与止水缝线打样，重点测试反复卷收折弯后的接缝气密水密表现及可替换底条拆装便利度。',
-        },
+        code: 'LAYER 02',
+        name: { en: 'R12 Sculpted 4-Hole Diaphragm Core & ~6.4 cm Float', zh: 'R12 四椭圆孔一体加强隔片与 ~6.4 cm 前缘浮条' },
+        spec: { en: '31 baffles at 250 mm pitch · -82.3% peak stress reduction (R04→R12)', zh: '31 片 250 mm 节距隔片 · R04→R12 峰值应力降 82.3%' },
       },
       {
-        code: 'R&D 03',
-        phase: { en: 'Laboratory Flume Hydrostatic Testing', zh: '实验室水槽静水压与底渗定量测试' },
-        image: '/images/rd-03-tanktest.jpg',
-        metricBadge: { en: 'Target: 0.5 m / 4h · ≤ 0.5 L/min·m', zh: '验证基准：0.5m 静水 4h · ≤ 0.5 L/min·m' },
-        summary: {
-          en: 'Evaluated buoyant crest self-lifting speed, ground apron downward pressure seal, and downstream seepage rates under sustained static water heads.',
-          zh: '在透明水槽中实测不同水位上升速率下浮力脊的自动抬升响应、底裙接地压紧效果以及下游单位米分钟渗漏量。',
-        },
+        code: 'LAYER 03',
+        name: { en: 'Hydrostatic Ground Apron & Replaceable Wear Strip', zh: '水压自锁高摩擦底裙与模块化耐磨条' },
+        spec: { en: 'Water weight pins apron to concrete · Filter-style detachable sacrificial wear strip', zh: '水重垂直压紧地面微纹理 · 类滤芯式独立更换磨损层' },
       },
       {
-        code: 'R&D 04',
-        phase: { en: 'Real Stormwater Ramp Field Iteration', zh: '户外地下车库坡道真实积水布防迭代' },
-        image: '/images/rd-04-fieldtest.jpg',
-        metricBadge: { en: '60s / 10m Drill & Sidewall End-Seal Check', zh: '60s / 10m 演练与侧墙端封压紧迭代' },
-        summary: {
-          en: 'Conducted timed two-person roll-out drills on wet textured concrete ramps, iterating end-seal compression brackets across uneven curb and wall transitions.',
-          zh: '在湿滑粗糙混凝土坡道开展双人 60 秒全流程展开收口演练，针对侧墙转角与地面接缝公差持续迭代端部压紧密封结构。',
-        },
+        code: 'LAYER 04',
+        name: { en: 'Tension-Tight Compression End-Seal & Interlock', zh: '受拉保压侧墙端封锁扣与多卷延伸接口' },
+        spec: { en: '40s dual-end wall abutment anchoring · Linkable for > 10 m wide entrances', zh: '40 秒双端侧墙压紧收口 · 支持超宽入口多卷串联延长' },
       },
     ],
   },
@@ -864,13 +947,13 @@ export const siteConfig = {
     },
     title: {
       en: 'See Floodloom deploy and hold back water in 4 minutes 50 seconds.',
-      zh: '4 分 50 秒，直击 Floodloom 从痛点调研到拦水实测全过程。',
+      zh: '4 分 50 秒，直击 Floodloom 从气候痛点到 3D 与力学验证全过程。',
     },
     subtitle: {
       en: 'Switch seamlessly between Global Division (YouTube Unlisted) and China Division (Bilibili / Mainland Direct) playback routes.',
       zh: '内置全球赛区（YouTube 非公开链接）与中国赛区（Bilibili / 大陆免翻墙直连）双线路一键切换；填入正式链接即刻生效。',
     },
-    posterImage: '/images/hero-flood-threshold.jpg',
+    posterImage: '/images/hero-storm-atmosphere.jpg',
     routes: {
       global: {
         id: 'global',
@@ -878,12 +961,6 @@ export const siteConfig = {
           en: 'Global Division (YouTube Unlisted)',
           zh: '全球赛区线路 (YouTube Unlisted)',
         },
-        /**
-         * TEAM CONFIG NOTE:
-         * Paste your YouTube Unlisted embed URL below once uploaded, e.g.:
-         * 'https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID?autoplay=1'
-         * Leave empty string '' while editing video to display the architectural preview card cleanly.
-         */
         embedUrl: '',
         externalUrl: '',
         statusNote: {
@@ -897,15 +974,10 @@ export const siteConfig = {
           en: 'China Division (Bilibili / Direct)',
           zh: '中国赛区直连 (Bilibili / 本地直链)',
         },
-        /**
-         * TEAM CONFIG NOTE:
-         * Paste your Bilibili embed URL or direct MP4 URL below once uploaded, e.g.:
-         * 'https://player.bilibili.com/player.html?bvid=BV1xxxxxxxxx&high_quality=1&danmaku=0'
-         */
         embedUrl: '',
         externalUrl: '',
         statusNote: {
-          en: 'Mainland China direct-play slot ready in src/config/siteConfig.ts (Bilibili HD / Cloudflare R2 MP4).',
+          en: 'Mainland China direct-play slot ready in src/config/siteConfig.ts (Bilibili HD / Direct MP4).',
           zh: '中国大陆免翻墙直连槽位已就绪（支持一键填入 Bilibili 高清无弹幕嵌入链或直连 MP4）。',
         },
       },
@@ -914,28 +986,28 @@ export const siteConfig = {
       {
         time: '00:00',
         seconds: 0,
-        title: { en: 'Problem & Urban Urgency', zh: '极端暴雨痛点与传统沙袋局限' },
+        title: { en: 'Super El Niño & Urban Urgency', zh: '超强厄尔尼诺背景与城市内涝痛点' },
         detail: {
-          en: '2025 urban entrance flooding losses & why 197 sandbags fail narrow warning windows.',
-          zh: '2025 城市低洼入口内涝痛点与 197 袋沙袋的人力时间困局。',
+          en: 'Approaching extreme rainstorms, 2025 flood losses & why 197 sandbags fail narrow warning windows.',
+          zh: '极端暴雨周期逼近、2025 灾损数据与 197 袋沙袋的人力时间困局。',
         },
       },
       {
         time: '00:30',
         seconds: 30,
-        title: { en: 'How Floodloom Works', zh: '第一性原理与 60 秒整卷展开机制' },
+        title: { en: 'How Floodloom Works (R12 3D)', zh: '第一性原理与 R12 8 米整卷展开机制' },
         detail: {
-          en: '20s continuous unroll, 40s compression end-seal, buoyant crest lift & hydrostatic apron.',
-          zh: '20s 铺开 + 40s 端封锚定、浮力上脊自动抬升与底裙水压自锁演示。',
+          en: '20s unroll, 40s end-seal, buoyant crest lift & 31 four-hole internal diaphragms.',
+          zh: '20s 铺开 + 40s 端封锚定、浮条随水位自抬升与 31 片四孔隔片张紧。',
         },
       },
       {
         time: '02:30',
         seconds: 150,
-        title: { en: 'Validation & Testing', zh: '材料打样、水槽静水压与坡道实测' },
+        title: { en: 'FEA Mechanics & Testing (R04→R12)', zh: 'R04–R12 有限元力学迭代与样机验证' },
         detail: {
-          en: '4-layer composite prototyping, 0.5 m static head seepage verification & modular seal swap.',
-          zh: '四层复合结构试制、0.5m 静水压渗漏测试及可替换磨损密封条验证。',
+          en: '82.3% diaphragm stress reduction across 8 FEA iterations, 0.5 m static head & modular wear strip.',
+          zh: '八轮 FEA 迭代降应力 82.3%、0.5m 静水压设计及可替换磨损密封层验证。',
         },
       },
       {
@@ -962,6 +1034,7 @@ export const siteConfig = {
     },
     goals: [
       {
+        numeral: '11',
         number: 'SDG 11',
         title: {
           en: 'Sustainable Cities & Communities',
@@ -973,10 +1046,11 @@ export const siteConfig = {
         },
         description: {
           en: 'Equips underground transit nodes, hospital equipment basements, commercial blocks, and residential communities to seal critical low entrances using everyday on-duty staff before flood ingress paralyzes operations.',
-          zh: '让地下车库、医院机房、商业街区与老旧社区仅凭日常值班人手即可在 60 秒内封堵 10 米关键低洼入口，大幅降低城市内涝停摆与财产损失（呼应 SDG 11.5 减少水灾经济损失）。',
+          zh: '让地下车库、医院机房、商业街区与老旧社区仅凭日常值班人手即可在 60 秒内封堵 10 米关键低洼入口，大幅降低城市内涝停摆与财产损失（呼应 SDG 11.5）。',
         },
       },
       {
+        numeral: '12',
         number: 'SDG 12',
         title: {
           en: 'Responsible Consumption & Production',
@@ -992,18 +1066,19 @@ export const siteConfig = {
         },
       },
       {
+        numeral: '13',
         number: 'SDG 13',
         title: {
           en: 'Climate Action',
           zh: '气候行动',
         },
         metric: {
-          en: 'Practical Adaptation to Extreme Rainfall',
-          zh: '面向极端强降雨常态化的普惠气候适应工具',
+          en: 'Frontline Adaptation for Super El Niño Storms',
+          zh: '面向超强厄尔尼诺极端暴雨的普惠气候适应装备',
         },
         description: {
-          en: 'Translates macro climate-adaptation policy into deployable last-meter protection—bridging the widening gap between intensifying convective storm frequency and fixed municipal drainage capacity.',
-          zh: '在市政管网扩容难以追赶极端短时强降雨频次的现实下，提供轻量化、免土建的“最后一米”入口气候适应屏障，提升基层社区应对极端天气灾害的恢复力（SDG 13.1）。',
+          en: 'Translates macro climate-adaptation urgency into deployable last-meter protection—bridging the widening gap between intensifying El Niño cloudbursts and fixed municipal drainage capacity.',
+          zh: '在市政管网扩容难以追赶超强厄尔尼诺短时强降雨的现实下，提供轻量化、免土建的“最后一米”入口气候适应屏障，提升基层社区灾害恢复力（SDG 13.1）。',
         },
       },
     ],
@@ -1016,16 +1091,16 @@ export const siteConfig = {
       zh: '08 — 品牌初心、顾问支持与核心团队名录',
     },
     title: {
-      en: 'Five student innovators rethinking flood defense from the threshold up.',
-      zh: '五位青年创新者，从一道门槛重构城市暴雨应急防线。',
+      en: 'Five student innovators engineering last-meter defense before the next storm hits.',
+      zh: '五位青年创新者，在下一场极端暴雨来临前重构门槛防线。',
     },
     originTitle: {
       en: 'WHY WE BUILT FLOODLOOM',
       zh: '品牌起源与使命初心',
     },
     originStory: {
-      en: 'Floodloom began after our team witnessed sudden summer cloudbursts flood urban underground garages and streetfront shops while exhausted property crews struggled to haul sandbags in rising water. Interviewing facility managers revealed a universal gap: warnings arrive in minutes, yet legacy defenses still assume hours of labor or permanent construction. Our mission is to turn emergency flood defense into an effortless sixty-second unroll.',
-      zh: 'Floodloom 诞生于团队成员亲眼目睹夏季突发特大暴雨倒灌城市地下车库与临街商铺的经历——在积水迅速漫过台阶的十几分钟里，疲惫的物业人员根本来不及填装和搬运沉重的沙袋。深入走访物业与设施管理方后我们发现：预警时间以分钟计，传统防洪装备却仍停留在“人海战术”或昂贵土建改造。我们的使命，是让每一道低洼入口都拥有“一卷在旁、60 秒成坝”的从容防线。',
+      en: 'Floodloom began after our team witnessed sudden summer cloudbursts flood urban underground garages and streetfront shops while exhausted property crews struggled to haul sandbags in rising water. With climate models signaling an approaching strong El Niño and even harsher rainstorms ahead, we spent eight structural FEA revisions (R04 → R12) engineering a continuous roll-out barrier that turns emergency defense into an effortless sixty-second unroll.',
+      zh: 'Floodloom 诞生于团队成员亲眼目睹夏季突发特大暴雨倒灌城市地下车库与临街商铺的经历——在积水迅速漫过台阶的十几分钟里，疲惫的物业人员根本来不及填装和搬运沉重的沙袋。面对新一轮超强厄尔尼诺可能引发的更严峻暴雨汛情，我们历经 R04 至 R12 八轮有限元力学结构迭代，致力于让每一道低洼入口都拥有“一卷在旁、60 秒成坝”的从容防线。',
     },
     advisorSlot: {
       label: {
@@ -1033,15 +1108,14 @@ export const siteConfig = {
         zh: '外部工程指导与水工测试顾问支持',
       },
       value: {
-        en: 'Civil Hydraulics & Industrial Textile Prototyping Guidance · Facility Duty-Team Field Drill Partners (Configurable Advisor Slot)',
-        zh: '水工流体实验与工业防水织物工艺指导顾问 · 本地商业物业汛前演练联合测试支持（可于 siteConfig.ts 随时填入具体导师姓名与机构）',
+        en: 'Structural Mechanics FEA & Industrial Textile Prototyping Guidance · Facility Duty-Team Field Drill Partners (Configurable Advisor Slot)',
+        zh: '结构力学有限元分析与工业防水织物工艺指导顾问 · 本地商业物业汛前演练联合测试支持（可于 siteConfig.ts 随时填入具体导师姓名与机构）',
       },
     },
     /**
      * TEAM ROSTER — STRICT ORDER LOCKED:
      * #1 Liu Yuhan (Team Captain) MUST remain in first position.
-     * Titles and focus descriptions for #2–#5 (#Pan Ziou, #Qin Zixi, #Li Junhan, #Du Yihang)
-     * can be fine-tuned directly below to match final Conrad Challenge registration forms.
+     * Titles for #2–#5 editable directly below.
      */
     members: [
       {
@@ -1060,7 +1134,7 @@ export const siteConfig = {
         },
         email: 'donliuyh@163.com',
       },
-      // NOTE: Editable member title (#2 Pan Ziou) — adjust `role` / `focus` below anytime
+      // NOTE: Editable member title (#2 Pan Ziou)
       {
         id: 'pan-ziou',
         order: '02',
@@ -1071,12 +1145,12 @@ export const siteConfig = {
           zh: '产品结构设计与机械工程负责人',
         },
         focus: {
-          en: 'CAD cross-section modeling, buoyant crest & hydrostatic apron geometry, and compression end-seal joint design.',
-          zh: '负责防洪毯 CAD 结构建模、浮力脊与水压底裙力学构型及受拉压紧端封接口设计。',
+          en: 'R04–R12 3D CAD diaphragm geometry, buoyant crest & hydrostatic apron mechanics, and compression end-seal design.',
+          zh: '负责 R04–R12 隔片 3D CAD 结构建模、浮力脊与水压底裙力学构型及受拉压紧端封接口设计。',
         },
         email: '236599067@qq.com',
       },
-      // NOTE: Editable member title (#3 Qin Zixi) — adjust `role` / `focus` below anytime
+      // NOTE: Editable member title (#3 Qin Zixi)
       {
         id: 'qin-zixi',
         order: '03',
@@ -1087,12 +1161,12 @@ export const siteConfig = {
           zh: '材料工程与实验测试验证负责人',
         },
         focus: {
-          en: 'Hydrophobic woven composite selection, multi-cycle folding durability, flume hydrostatic pressure & seepage validation.',
-          zh: '负责高密疏水织物选型、百次卷收耐折止水工艺、水槽静水压与渗漏率定量实验验证。',
+          en: '2D plane-stress FEA validation, hydrophobic composite selection, multi-cycle folding durability & seepage verification.',
+          zh: '负责二维平面应力有限元分析验证、高密疏水织物选型、百次卷收耐折止水与渗漏率定量测试。',
         },
         email: '457119370@qq.com',
       },
-      // NOTE: Editable member title (#4 Li Junhan) — adjust `role` / `focus` below anytime
+      // NOTE: Editable member title (#4 Li Junhan)
       {
         id: 'li-junhan',
         order: '04',
@@ -1103,12 +1177,12 @@ export const siteConfig = {
           zh: '数字系统工程与品牌视觉体验负责人',
         },
         focus: {
-          en: 'Official web engineering, interactive deployment simulation, visual identity system, and innovation video direction.',
-          zh: '负责官方网站全栈研发、布防效率交互仿真、品牌视觉规范体系与创新视频叙事制作。',
+          en: 'Official web engineering, R12 3D WebGL interactive experience, brand identity system, and innovation film direction.',
+          zh: '负责官方网站全栈研发、R12 3D WebGL 交互展示、品牌视觉规范体系与创新视频叙事制作。',
         },
         email: 'hoshhiino@gmail.com',
       },
-      // NOTE: Editable member title (#5 Du Yihang) — adjust `role` / `focus` below anytime
+      // NOTE: Editable member title (#5 Du Yihang)
       {
         id: 'du-yihang',
         order: '05',
@@ -1119,8 +1193,8 @@ export const siteConfig = {
           zh: '市场运营调研与可持续发展影响力负责人',
         },
         focus: {
-          en: 'Urban flood hazard benchmarking, facility deployment drills, UN SDG impact evaluation & operational documentation.',
-          zh: '负责防洪行业基准调研、应用场景演练评估、联合国 SDG 社会环境价值测算与商业文档统筹。',
+          en: 'El Niño flood-risk benchmarking, facility deployment drills, UN SDG impact evaluation & operational documentation.',
+          zh: '负责厄尔尼诺洪涝基准调研、应用场景演练评估、联合国 SDG 社会环境价值测算与商业文档统筹。',
         },
         email: 'duyihang1314@outlook.com',
       },
@@ -1134,10 +1208,10 @@ export const siteConfig = {
       zh: '本网站为康莱德创新挑战赛 (Conrad Challenge) Floodloom 参赛团队官方项目展示窗口。为遵守商业保密规范，公开页面已隐去核心工艺参数与商业财务细节。',
     },
     socialLinks: [
-      { label: 'Official Domain (floodloom.us)', href: 'https://floodloom.us' },
-      { label: '3D WebGL Simulation', href: '#simulation-3d' },
+      { label: 'Official Site (floodloom.us)', href: 'https://floodloom.us' },
+      { label: 'Live 3D R12 Simulation', href: '#simulation-3d' },
+      { label: 'FEA Mechanics Lab', href: '#technology' },
       { label: 'Project Contact', href: 'mailto:donliuyh@163.com' },
-      { label: 'Video Showcase', href: '#video' },
     ],
     copyright: {
       en: '© 2026 Floodloom Innovation Team. All rights reserved. Patent Pending.',

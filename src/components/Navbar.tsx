@@ -10,25 +10,23 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 56);
+      setScrolled(window.scrollY > 36);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const isLightSurface = scrolled || mobileOpen;
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        isLightSurface
-          ? 'bg-paper/95 text-navy hairline-b-light backdrop-blur-sm'
-          : 'bg-navy/65 text-paper hairline-b-dark backdrop-blur-[2px]'
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || mobileOpen
+          ? 'border-b border-paper/15 bg-[#061622]/90 text-paper shadow-[0_14px_38px_-12px_rgba(0,0,0,0.7)] backdrop-blur-xl'
+          : 'border-b border-paper/10 bg-[#061622]/45 text-paper backdrop-blur-md'
       }`}
     >
       <div className="editorial-container flex h-16 items-center justify-between md:h-20">
-        {/* Official Floodloom Adaptive Transparent PNG Logo (Never simplified SVG) */}
+        {/* New Official Floodloom Transparent PNG Logo (with bottom teal swoosh) */}
         <a
           href="#hero"
           onClick={() => setMobileOpen(false)}
@@ -36,31 +34,23 @@ export const Navbar: React.FC = () => {
           aria-label="Floodloom Home"
         >
           <img
-            src={
-              isLightSurface
-                ? siteConfig.brand.logos.lightSurface
-                : siteConfig.brand.logos.darkSurface
-            }
+            src={siteConfig.brand.logos.darkSurface}
             alt="Floodloom Official Logo"
-            className="h-7 w-auto object-contain md:h-8"
+            className="h-8 w-auto object-contain md:h-9"
           />
         </a>
 
         {/* 6 Mandatory Desktop Navigation Anchors */}
-        <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary Navigation">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary Navigation">
           {siteConfig.navigation.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`group relative py-1 font-mono text-xs uppercase tracking-[0.12em] transition-colors ${
-                isLightSurface
-                  ? 'text-navy/80 hover:text-navy'
-                  : 'text-paper/80 hover:text-paper'
-              }`}
+              className="group relative py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/80 transition-colors hover:text-paper"
             >
-              <span className="mr-1.5 text-[10px] opacity-45">{item.index}</span>
+              <span className="mr-1.5 text-[10px] text-[#0E9A8E]">{item.index}</span>
               <span>{t(item.label)}</span>
-              <span className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-teal transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-[#0E9A8E] transition-transform duration-300 group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
@@ -70,9 +60,7 @@ export const Navbar: React.FC = () => {
           <div
             role="group"
             aria-label="Language Switcher"
-            className={`inline-flex items-center rounded-none font-mono text-[11px] tracking-[0.1em] ${
-              isLightSurface ? 'hairline-border-light' : 'hairline-border-dark'
-            }`}
+            className="inline-flex items-center overflow-hidden rounded-[2px] border border-paper/20 bg-navy/70 font-mono text-[11px] tracking-[0.1em]"
           >
             <button
               type="button"
@@ -80,28 +68,20 @@ export const Navbar: React.FC = () => {
               className={`px-2.5 py-1.5 transition-colors ${
                 lang === 'en'
                   ? 'bg-teal font-semibold text-paper'
-                  : isLightSurface
-                    ? 'text-navy/70 hover:text-navy'
-                    : 'text-paper/75 hover:text-paper'
+                  : 'text-paper/75 hover:text-paper'
               }`}
               aria-pressed={lang === 'en'}
             >
               EN
             </button>
-            <span
-              className={`h-4 w-[1px] ${
-                isLightSurface ? 'bg-navy/15' : 'bg-paper/20'
-              }`}
-            />
+            <span className="h-4 w-[1px] bg-paper/20" />
             <button
               type="button"
               onClick={() => setLang('zh')}
               className={`px-2.5 py-1.5 transition-colors ${
                 lang === 'zh'
                   ? 'bg-teal font-semibold text-paper'
-                  : isLightSurface
-                    ? 'text-navy/70 hover:text-navy'
-                    : 'text-paper/75 hover:text-paper'
+                  : 'text-paper/75 hover:text-paper'
               }`}
               aria-pressed={lang === 'zh'}
             >
@@ -112,11 +92,7 @@ export const Navbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-none lg:hidden ${
-              isLightSurface
-                ? 'hairline-border-light text-navy'
-                : 'hairline-border-dark text-paper'
-            }`}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-paper/25 bg-navy/70 text-paper lg:hidden"
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
           >
@@ -125,22 +101,22 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Architectural Hairline Mobile Navigation Drawer (375px verified) */}
+      {/* Elevated Dark Glass Mobile Navigation Drawer (375px verified) */}
       {mobileOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="bg-paper text-navy hairline-t-light lg:hidden"
+          className="border-t border-paper/15 bg-[#061622]/98 text-paper backdrop-blur-xl lg:hidden"
         >
-          <div className="editorial-container divide-y divide-navy/10 py-2">
+          <div className="editorial-container divide-y divide-paper/10 py-2">
             {siteConfig.navigation.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-navy"
+                className="flex items-center justify-between py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-paper/90 hover:text-paper"
               >
                 <span>{t(item.label)}</span>
-                <span className="text-[11px] text-teal">{item.index}</span>
+                <span className="text-[11px] text-[#0E9A8E]">{item.index}</span>
               </a>
             ))}
           </div>

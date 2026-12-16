@@ -1,576 +1,532 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Box, Lock, Unlock } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { Reveal, SectionEyebrow } from './Reveal';
+import { TiltSurface } from './TiltSurface';
 
 export const TechnologySection: React.FC = () => {
   const { lang, t } = useLanguage();
   const { technology } = siteConfig;
 
-  const [activeLayerIdx, setActiveLayerIdx] = useState(0);
-  const [interactive3D, setInteractive3D] = useState(false);
-  const activeLayer = technology.layers[activeLayerIdx];
+  // Default to the final R11 -> R12 breakthrough comparison (index 5) or let judges explore R04 -> R12
+  const [activeStageIdx, setActiveStageIdx] = useState(5);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const activeStage = technology.feaRevisions[activeStageIdx];
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+      if (e.key === 'ArrowRight') {
+        setActiveStageIdx((prev) => (prev + 1) % technology.feaRevisions.length);
+      }
+      if (e.key === 'ArrowLeft') {
+        setActiveStageIdx((prev) =>
+          (prev - 1 + technology.feaRevisions.length) % technology.feaRevisions.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxOpen, technology.feaRevisions.length]);
+
+  // SVG Stress Convergence Curve coordinate helpers (R04 -> R12)
+  const curveW = 640;
+  const curveH = 210;
+  const padL = 44;
+  const padR = 26;
+  const padT = 22;
+  const padB = 34;
+  const maxVal = 13.5;
+
+  const getX = (idx: number) =>
+    padL + (idx / (technology.feaCurvePoints.length - 1)) * (curveW - padL - padR);
+  const getY = (val: number) =>
+    padT + (1 - val / maxVal) * (curveH - padT - padB);
+
+  const verticalPath = technology.feaCurvePoints
+    .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${getX(i).toFixed(1)} ${getY(pt.vertical).toFixed(1)}`)
+    .join(' ');
+
+  const pullPath = technology.feaCurvePoints
+    .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${getX(i).toFixed(1)} ${getY(pt.pull).toFixed(1)}`)
+    .join(' ');
 
   return (
-    <section id="technology" className="bg-paper py-28 text-navy hairline-b-light lg:py-44">
-      <div className="editorial-container space-y-24 lg:space-y-32">
-        {/* Section Heading */}
+    <section
+      id="technology"
+      className="relative bg-gradient-to-b from-[#EAE7DE] via-paper to-[#E9E6DC] py-24 text-navy hairline-b-light lg:py-36"
+    >
+      <div className="editorial-container space-y-16 lg:space-y-20">
+        {/* Header */}
         <Reveal>
-          <div className="max-w-3xl">
-            <SectionEyebrow text={t(technology.indexLabel)} />
-            <h2
-              className={`font-sans font-semibold text-navy ${
-                lang === 'en'
-                  ? 'text-[clamp(2rem,3.5vw,3.25rem)] leading-[1.06] tracking-[-0.03em]'
-                  : 'text-[clamp(1.8rem,2.9vw,2.75rem)] leading-[1.18] tracking-[-0.01em]'
-              }`}
-            >
-              {t(technology.title)}
-            </h2>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <SectionEyebrow text={t(technology.indexLabel)} />
+              <h2
+                className={`font-sans font-semibold text-navy ${
+                  lang === 'en'
+                    ? 'text-[clamp(2rem,3.5vw,3.25rem)] leading-[1.05] tracking-[-0.03em]'
+                    : 'text-[clamp(1.75rem,2.9vw,2.75rem)] leading-[1.18] tracking-[-0.01em]'
+                }`}
+              >
+                {t(technology.title)}
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-sm leading-relaxed text-slateMuted md:text-[15px]">
+                {t(technology.subtitle)}
+              </p>
+            </div>
           </div>
         </Reveal>
 
-        {/* PART 1: Interactive 1px Architectural 4-Layer Macro Cross-Section */}
-        <Reveal delay={0.05}>
-          <div className="hairline-border-light bg-paper">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left 7 Columns: Precision 1px CAD Cross-Section Interactive SVG */}
-              <div className="flex flex-col justify-between bg-paperMuted/45 p-6 md:p-9 lg:col-span-7 lg:border-r lg:border-navy/12">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 hairline-b-light">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-navy">
-                    {lang === 'en'
-                      ? 'CAD MACRO CROSS-SECTION · CLICK LAYER TO INSPECT'
-                      : '宏观四层结构工程剖面图 · 点击图层编号查看说明'}
+        {/* PART 1: 3 Volumetric FEA Breakthrough KPI Blocks */}
+        <Reveal delay={0.04}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {technology.feaSummaryKpis.map((kpi, idx) => (
+              <TiltSurface
+                key={idx}
+                maxTilt={4}
+                className="glass-marine-elevated rounded-[3px] p-6 text-paper md:p-7"
+              >
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/65">
+                  0{idx + 1} // {t(kpi.label)}
+                </div>
+                <div className="mt-3 flex items-baseline justify-between gap-2">
+                  <span className="font-mono text-3xl font-bold tracking-tight text-[#7FE2D4] tabular-nums md:text-4xl">
+                    {kpi.delta}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal">
-                    ACTIVE: {activeLayer.code}
+                  <span className="rounded-[2px] border border-paper/20 bg-navy/80 px-2.5 py-1 font-mono text-xs font-semibold text-paper tabular-nums">
+                    {kpi.before} → {kpi.after}
                   </span>
                 </div>
+                <p className="mt-3 text-xs leading-relaxed text-paper/75">
+                  {t(kpi.note)}
+                </p>
+              </TiltSurface>
+            ))}
+          </div>
+        </Reveal>
 
-                {/* Architectural CAD SVG Drawing */}
-                <div className="my-6">
-                  <svg
-                    viewBox="0 0 620 330"
-                    className="h-auto w-full select-none"
-                    role="img"
-                    aria-label="Floodloom 4-layer macro structural cross-section diagram"
-                  >
-                    {/* Subtle Architectural Grid Lines */}
-                    {[60, 120, 180, 240].map((gy) => (
+        {/* PART 2: Interactive Stress Convergence Curve (R04 -> R12) */}
+        <Reveal delay={0.06}>
+          <div className="glass-marine overflow-hidden rounded-[3px] p-6 text-paper md:p-8">
+            <div className="flex flex-col justify-between gap-3 border-b border-paper/15 pb-4 sm:flex-row sm:items-center">
+              <div>
+                <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7FE2D4]">
+                  {lang === 'en'
+                    ? 'STRESS RATIO CONVERGENCE CURVE · CLICK ANY REVISION NODE (R04 → R12)'
+                    : '有限元峰值应力比收敛曲线 · 点击任意迭代版本查看对应应力云图'}
+                </div>
+                <div className="mt-1 font-mono text-[11px] text-paper/60">
+                  {lang === 'en'
+                    ? 'Dimensionless principal tensile stress / nominal tensile stress (lower is stronger)'
+                    : '无量纲最大主拉应力 / 名义拉应力（数值越低，结构应力集中越小）'}
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+                <span className="inline-flex items-center gap-2 text-paper/85">
+                  <span className="h-[2px] w-4 bg-[#EB6A3A]" />
+                  {lang === 'en' ? '+25% Upstream Pull' : '斜拉工况 (+25% 上游拉拽)'}
+                </span>
+                <span className="inline-flex items-center gap-2 text-[#7FE2D4]">
+                  <span className="h-[2px] w-4 bg-[#7FE2D4]" />
+                  {lang === 'en' ? 'Uniform Vertical Tension' : '均匀竖向受拉'}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5 overflow-x-auto">
+              <svg
+                viewBox={`0 0 ${curveW} ${curveH}`}
+                className="h-auto min-w-[540px] w-full select-none"
+                role="img"
+                aria-label="FEA diaphragm stress ratio convergence chart from R04 to R12"
+              >
+                {/* Horizontal Reference Grid Lines */}
+                {[0, 3, 6, 9, 12].map((val) => {
+                  const y = getY(val);
+                  return (
+                    <g key={val}>
                       <line
-                        key={gy}
-                        x1="30"
-                        y1={gy}
-                        x2="590"
-                        y2={gy}
-                        stroke="rgba(8,30,46,0.06)"
+                        x1={padL}
+                        y1={y}
+                        x2={curveW - padR}
+                        y2={y}
+                        stroke="rgba(244,243,238,0.1)"
                         strokeWidth="1"
                       />
-                    ))}
-                    {[120, 240, 360, 480].map((gx) => (
-                      <line
-                        key={gx}
-                        x1={gx}
-                        y1="25"
-                        x2={gx}
-                        y2="275"
-                        stroke="rgba(8,30,46,0.06)"
-                        strokeWidth="1"
-                      />
-                    ))}
+                      <text
+                        x={padL - 8}
+                        y={y + 3}
+                        textAnchor="end"
+                        fill="rgba(244,243,238,0.5)"
+                        fontSize="9.5"
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {val}
+                      </text>
+                    </g>
+                  );
+                })}
 
-                    {/* Concrete Pavement Baseline & Hatching */}
-                    <line
-                      x1="30"
-                      y1="275"
-                      x2="590"
-                      y2="275"
-                      stroke="#081E2E"
-                      strokeWidth="1.5"
-                    />
-                    {Array.from({ length: 27 }).map((_, i) => {
-                      const hx = 45 + i * 20;
-                      return (
+                {/* Nominal Stress 1.0 Reference Dashed Line */}
+                <line
+                  x1={padL}
+                  y1={getY(1.0)}
+                  x2={curveW - padR}
+                  y2={getY(1.0)}
+                  stroke="rgba(127,226,212,0.45)"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                />
+
+                {/* Pull Curve (Orange) */}
+                <path
+                  d={pullPath}
+                  fill="none"
+                  stroke="#EB6A3A"
+                  strokeWidth="2.2"
+                />
+
+                {/* Vertical Tension Curve (Teal Bright) */}
+                <path
+                  d={verticalPath}
+                  fill="none"
+                  stroke="#7FE2D4"
+                  strokeWidth="2.5"
+                />
+
+                {/* Interactive Revision Nodes */}
+                {technology.feaCurvePoints.map((pt, i) => {
+                  const cx = getX(i);
+                  const cyV = getY(pt.vertical);
+                  const cyP = getY(pt.pull);
+                  const isHighlighted = pt.stageIdx === activeStageIdx;
+
+                  return (
+                    <g
+                      key={pt.rev}
+                      onClick={() => setActiveStageIdx(pt.stageIdx)}
+                      className="cursor-pointer"
+                    >
+                      {isHighlighted && (
                         <line
-                          key={hx}
-                          x1={hx}
-                          y1="275"
-                          x2={hx - 12}
-                          y2="292"
-                          stroke="rgba(8,30,46,0.22)"
-                          strokeWidth="1"
+                          x1={cx}
+                          y1={padT}
+                          x2={cx}
+                          y2={curveH - padB}
+                          stroke="rgba(127,226,212,0.35)"
+                          strokeWidth="1.5"
+                          strokeDasharray="3 3"
                         />
-                      );
-                    })}
-
-                    {/* Upstream Static Water Profile (0.5m Head) */}
-                    <path
-                      d="M 40 105 L 395 105 L 352 262 L 40 262 Z"
-                      fill="rgba(0,120,112,0.09)"
-                    />
-                    <line
-                      x1="40"
-                      y1="105"
-                      x2="395"
-                      y2="105"
-                      stroke="#007870"
-                      strokeWidth="1"
-                      strokeDasharray="5 4"
-                    />
-                    <text
-                      x="48"
-                      y="96"
-                      fill="#007870"
-                      fontSize="10.5"
-                      fontFamily="JetBrains Mono, monospace"
-                      fontWeight="600"
-                    >
-                      {lang === 'en'
-                        ? 'DESIGN STATIC WATER HEAD: 0.50 m (4h TARGET)'
-                        : '设计静水防护水位：0.50 m（4h 保持目标）'}
-                    </text>
-
-                    {/* Vertical Dimension Scale on Left */}
-                    <line
-                      x1="54"
-                      y1="105"
-                      x2="54"
-                      y2="275"
-                      stroke="rgba(8,30,46,0.45)"
-                      strokeWidth="1"
-                    />
-                    <line x1="48" y1="105" x2="60" y2="105" stroke="#081E2E" strokeWidth="1" />
-                    <line x1="48" y1="275" x2="60" y2="275" stroke="#081E2E" strokeWidth="1" />
-                    <text
-                      x="64"
-                      y="194"
-                      fill="#081E2E"
-                      fontSize="10"
-                      fontFamily="JetBrains Mono, monospace"
-                    >
-                      H = 0.5 m
-                    </text>
-
-                    {/* LAYER 03: High-Friction Hydrostatic Skirt & Replaceable Bottom Wear Strip */}
-                    <g
-                      onClick={() => setActiveLayerIdx(2)}
-                      className="cursor-pointer"
-                    >
-                      <rect
-                        x="110"
-                        y="264"
-                        width="254"
-                        height="11"
-                        fill={activeLayerIdx === 2 ? '#007870' : '#081E2E'}
-                        opacity={activeLayerIdx === 2 ? 0.95 : 0.7}
-                      />
-                      <line
-                        x1="110"
-                        y1="264"
-                        x2="364"
-                        y2="264"
-                        stroke={activeLayerIdx === 2 ? '#007870' : '#081E2E'}
-                        strokeWidth="2"
-                      />
-                    </g>
-
-                    {/* LAYER 02: Buoyant Crest Chamber & Baffled Load-Transfer Webbing Core */}
-                    <g
-                      onClick={() => setActiveLayerIdx(1)}
-                      className="cursor-pointer"
-                    >
-                      {/* Baffled Chamber Interior */}
-                      <path
-                        d="M 210 262 L 404 92 L 364 262 Z"
-                        fill={
-                          activeLayerIdx === 1
-                            ? 'rgba(0,120,112,0.24)'
-                            : 'rgba(8,30,46,0.08)'
-                        }
-                        stroke={activeLayerIdx === 1 ? '#007870' : 'rgba(8,30,46,0.45)'}
-                        strokeWidth={activeLayerIdx === 1 ? '2' : '1'}
-                      />
-                      {/* Tensile Webbing Straps */}
-                      <line
-                        x1="210"
-                        y1="262"
-                        x2="396"
-                        y2="104"
-                        stroke={activeLayerIdx === 1 ? '#007870' : '#081E2E'}
-                        strokeWidth={activeLayerIdx === 1 ? '2.5' : '1.5'}
-                        strokeDasharray="6 3"
-                      />
-                      <line
-                        x1="275"
-                        y1="262"
-                        x2="386"
-                        y2="142"
-                        stroke={activeLayerIdx === 1 ? '#007870' : 'rgba(8,30,46,0.5)'}
-                        strokeWidth="1.2"
-                        strokeDasharray="4 3"
-                      />
-                      {/* Closed-Cell Buoyant Leading Crest Cylinder */}
+                      )}
                       <circle
-                        cx="408"
-                        cy="84"
-                        r="16"
-                        fill={activeLayerIdx === 1 ? '#007870' : '#F4F3EE'}
-                        stroke="#081E2E"
+                        cx={cx}
+                        cy={cyP}
+                        r={isHighlighted ? 5.5 : 3.8}
+                        fill={isHighlighted ? '#EB6A3A' : '#081E2E'}
+                        stroke="#EB6A3A"
                         strokeWidth="2"
                       />
                       <circle
-                        cx="408"
-                        cy="84"
-                        r="7"
-                        fill="none"
-                        stroke={activeLayerIdx === 1 ? '#F4F3EE' : '#007870'}
-                        strokeWidth="1.2"
+                        cx={cx}
+                        cy={cyV}
+                        r={isHighlighted ? 6 : 4}
+                        fill={isHighlighted ? '#7FE2D4' : '#081E2E'}
+                        stroke="#7FE2D4"
+                        strokeWidth="2"
                       />
-                    </g>
-
-                    {/* LAYER 01: Abrasion-Resistant Hydrophobic Outer Woven Shield */}
-                    <g
-                      onClick={() => setActiveLayerIdx(0)}
-                      className="cursor-pointer"
-                    >
-                      <path
-                        d="M 110 261 L 352 261 L 394 94 C 398 76, 418 70, 424 88 L 368 264"
-                        fill="none"
-                        stroke={activeLayerIdx === 0 ? '#007870' : '#081E2E'}
-                        strokeWidth={activeLayerIdx === 0 ? '4.5' : '3'}
-                      />
-                    </g>
-
-                    {/* LAYER 04: Tension-Tight Compression End-Seal & Abutment Interlock */}
-                    <g
-                      onClick={() => setActiveLayerIdx(3)}
-                      className="cursor-pointer"
-                    >
-                      <rect
-                        x="472"
-                        y="70"
-                        width="30"
-                        height="205"
-                        fill={
-                          activeLayerIdx === 3
-                            ? 'rgba(0,120,112,0.18)'
-                            : 'rgba(8,30,46,0.06)'
-                        }
-                        stroke={activeLayerIdx === 3 ? '#007870' : '#081E2E'}
-                        strokeWidth={activeLayerIdx === 3 ? '2.2' : '1.2'}
-                      />
-                      {/* Compression Clamping Bolts */}
-                      {[100, 155, 210, 252].map((by) => (
-                        <circle
-                          key={by}
-                          cx="487"
-                          cy={by}
-                          r="3.5"
-                          fill={activeLayerIdx === 3 ? '#007870' : '#081E2E'}
-                        />
-                      ))}
-                      {/* Sidewall Projection Reference Dashed Lines */}
-                      <line
-                        x1="422"
-                        y1="84"
-                        x2="472"
-                        y2="84"
-                        stroke={activeLayerIdx === 3 ? '#007870' : 'rgba(8,30,46,0.35)'}
-                        strokeWidth="1"
-                        strokeDasharray="3 3"
-                      />
-                      <line
-                        x1="368"
-                        y1="264"
-                        x2="472"
-                        y2="264"
-                        stroke={activeLayerIdx === 3 ? '#007870' : 'rgba(8,30,46,0.35)'}
-                        strokeWidth="1"
-                        strokeDasharray="3 3"
-                      />
-                    </g>
-
-                    {/* Interactive Callout Number Pins (01, 02, 03, 04) */}
-                    {[
-                      { idx: 0, label: '01', cx: 315, cy: 158, lx: 372, ly: 192 },
-                      { idx: 1, label: '02', cx: 408, cy: 44, lx: 408, ly: 68 },
-                      { idx: 2, label: '03', cx: 195, cy: 308, lx: 195, ly: 275 },
-                      { idx: 3, label: '04', cx: 542, cy: 158, lx: 502, ly: 158 },
-                    ].map((pin) => {
-                      const selected = activeLayerIdx === pin.idx;
-                      return (
-                        <g
-                          key={pin.label}
-                          onClick={() => setActiveLayerIdx(pin.idx)}
-                          className="cursor-pointer"
-                        >
-                          <line
-                            x1={pin.cx}
-                            y1={pin.cy}
-                            x2={pin.lx}
-                            y2={pin.ly}
-                            stroke={selected ? '#007870' : '#081E2E'}
-                            strokeWidth="1"
-                          />
-                          <rect
-                            x={pin.cx - 16}
-                            y={pin.cy - 12}
-                            width="32"
-                            height="24"
-                            fill={selected ? '#007870' : '#F4F3EE'}
-                            stroke={selected ? '#007870' : '#081E2E'}
-                            strokeWidth="1.2"
-                          />
+                      <text
+                        x={cx}
+                        y={curveH - 12}
+                        textAnchor="middle"
+                        fill={isHighlighted ? '#7FE2D4' : 'rgba(244,243,238,0.68)'}
+                        fontSize="10"
+                        fontWeight={isHighlighted ? '700' : '400'}
+                        fontFamily="JetBrains Mono, monospace"
+                      >
+                        {pt.rev}
+                      </text>
+                      {/* Key Peak Callouts on Start (R04) and Final (R12) */}
+                      {(pt.rev === 'R04' || pt.rev === 'R12' || isHighlighted) && (
+                        <>
                           <text
-                            x={pin.cx}
-                            y={pin.cy + 4}
+                            x={cx}
+                            y={cyP - 10}
                             textAnchor="middle"
-                            fill={selected ? '#F4F3EE' : '#081E2E'}
-                            fontSize="11"
+                            fill="#F7A180"
+                            fontSize="9"
+                            fontFamily="JetBrains Mono, monospace"
+                            fontWeight="600"
+                          >
+                            {pt.pull}
+                          </text>
+                          <text
+                            x={cx}
+                            y={cyV + 16}
+                            textAnchor="middle"
+                            fill="#7FE2D4"
+                            fontSize="9"
                             fontFamily="JetBrains Mono, monospace"
                             fontWeight="700"
                           >
-                            {pin.label}
+                            {pt.vertical}
                           </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
-
-                {/* Mandatory Confidentiality & Trade-Secret Notice */}
-                <div className="border-l-[2px] border-navy/50 pl-3.5 font-mono text-[11px] leading-relaxed text-slateMuted">
-                  {t(technology.confidentialityNotice)}
-                </div>
-              </div>
-
-              {/* Right 5 Columns: Layer Selector & Engineering Specification Readout */}
-              <div className="flex flex-col justify-between lg:col-span-5">
-                <div className="divide-y divide-navy/12 hairline-b-light">
-                  {technology.layers.map((layer, idx) => {
-                    const isSelected = idx === activeLayerIdx;
-                    return (
-                      <button
-                        key={layer.id}
-                        type="button"
-                        onClick={() => setActiveLayerIdx(idx)}
-                        className={`flex w-full items-start justify-between gap-4 px-6 py-4 text-left transition-colors ${
-                          isSelected
-                            ? 'bg-navy text-paper'
-                            : 'bg-paper text-navy hover:bg-paperMuted/75'
-                        }`}
-                      >
-                        <div>
-                          <div
-                            className={`flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] ${
-                              isSelected ? 'text-paper/80' : 'text-slateMuted'
-                            }`}
-                          >
-                            {isSelected && <span className="inline-block h-1.5 w-1.5 shrink-0 bg-teal" />}
-                            <span>{layer.code} // {t(layer.roleTag)}</span>
-                          </div>
-                          <div className="mt-1 font-sans text-sm font-semibold md:text-[15px]">
-                            {t(layer.shortName)}
-                          </div>
-                        </div>
-                        <span
-                          className={`mt-1 font-mono text-xs font-bold ${
-                            isSelected ? 'text-paper' : 'text-navy/35'
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Active Layer Detailed Engineering Readout */}
-                <div className="p-6 md:p-8">
-                  <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
-                    {activeLayer.code} · {lang === 'en' ? 'ENGINEERING BRIEF' : '结构工程说明'}
-                  </div>
-                  <h3 className="mt-2 font-sans text-lg font-semibold text-navy md:text-xl">
-                    {t(activeLayer.shortName)}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slateMuted md:text-[15px]">
-                    {t(activeLayer.description)}
-                  </p>
-                  <div className="mt-5 bg-paperMuted/80 px-4 py-3 font-mono text-xs font-medium text-navy hairline-border-light">
-                    {t(activeLayer.engineeringSpec)}
-                  </div>
-                </div>
-              </div>
+                        </>
+                      )}
+                    </g>
+                  );
+                })}
+              </svg>
             </div>
           </div>
         </Reveal>
 
-        {/* PART 1.5: Interactive 3D WebGL 2 Simulation Stage (R12 8m Storefront) */}
+        {/* PART 3: INTERACTIVE 6-STAGE REAL FEA HEATMAP STAGE (R04 -> R12) */}
         <Reveal delay={0.08}>
-          <div id="simulation-3d" className="scroll-mt-24">
-            <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-              <div className="max-w-3xl">
-                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
-                  <Box className="h-3.5 w-3.5" />
-                  <span>{t(technology.simulation3d.eyebrow)}</span>
-                </div>
-                <h3 className="mt-2 font-sans text-xl font-semibold text-navy md:text-2xl">
-                  {t(technology.simulation3d.title)}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slateMuted">
-                  {t(technology.simulation3d.subtitle)}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 border border-navy/20 bg-paperMuted px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-navy">
-                  <span className="inline-block h-1.5 w-1.5 bg-teal" />
-                  {t(technology.simulation3d.rigorBadge)}
-                </span>
-                <a
-                  href={technology.simulation3d.iframeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-navy px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-paper transition-colors hover:bg-teal"
-                >
-                  <span>{t(technology.simulation3d.fullscreenButton)}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
+          <div className="plate-ivory overflow-hidden rounded-[3px]">
+            {/* 6-Stage Revision Stepper Bar */}
+            <div className="grid grid-cols-2 divide-x divide-y divide-navy/10 border-b border-navy/10 sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
+              {technology.feaRevisions.map((rev, idx) => {
+                const isSelected = idx === activeStageIdx;
+                return (
+                  <button
+                    key={rev.id}
+                    type="button"
+                    onClick={() => setActiveStageIdx(idx)}
+                    className={`relative px-4 py-4 text-left transition-all ${
+                      isSelected
+                        ? 'bg-navy text-paper'
+                        : 'bg-transparent text-navy hover:bg-navy/[0.04]'
+                    }`}
+                  >
+                    <div
+                      className={`font-mono text-[10px] uppercase tracking-[0.12em] ${
+                        isSelected ? 'text-[#7FE2D4]' : 'text-slateMuted'
+                      }`}
+                    >
+                      {rev.code}
+                    </div>
+                    <div className="mt-1 font-mono text-sm font-bold tabular-nums">
+                      {rev.fromRev} → {rev.toRev}
+                    </div>
+                    <div
+                      className={`mt-1 font-mono text-[10px] ${
+                        isSelected ? 'text-paper/75' : 'text-slateMuted'
+                      }`}
+                    >
+                      {rev.meshSize.split(' ')[0]} {rev.meshSize.split(' ')[1]}
+                    </div>
+                    {isSelected && (
+                      <span className="absolute inset-x-0 bottom-0 h-[3px] bg-[#0E9A8E]" />
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="hairline-border-light bg-navy text-paper">
-              {/* Top Control Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 hairline-b-dark md:px-6">
-                <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paper/80">
-                  <span className="inline-block h-2 w-2 bg-teal" />
-                  <span>THREE.JS WEBGL 2 · ZERO-CDN LOCAL ENGINE</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setInteractive3D((prev) => !prev)}
-                  className={`inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    interactive3D
-                      ? 'bg-teal text-paper'
-                      : 'border border-paper/30 text-paper/85 hover:border-paper hover:text-paper'
-                  }`}
-                >
-                  {interactive3D ? (
-                    <>
-                      <Unlock className="h-3 w-3" />
-                      <span>{t(technology.simulation3d.releaseButton)}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Lock className="h-3 w-3" />
-                      <span>{t(technology.simulation3d.activateButton)}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Embedded Live 3D WebGL 2 Canvas with Scroll-Trap Guard */}
-              <div className="relative h-[560px] w-full bg-[#080f16] sm:h-[620px] lg:h-[700px]">
-                <iframe
-                  src={technology.simulation3d.iframeUrl}
-                  title="Floodloom R12 8m Storefront Interactive 3D WebGL Simulation"
-                  loading="lazy"
-                  allowFullScreen
-                  className="h-full w-full border-0"
-                />
-
-                {/* Click-to-activate guard prevents accidental mouse-wheel trapping while scrolling the main site */}
-                {!interactive3D && (
+            {/* Active FEA Heatmap Inspection Split */}
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Left 8 Cols: Museum-Framed High-Res Real FEA Stress Heatmap */}
+              <div className="bg-[#F6F8F9] p-5 md:p-8 lg:col-span-8 lg:border-r lg:border-navy/10">
+                <div className="group relative overflow-hidden rounded-[2px] border border-navy/12 bg-white shadow-[0_24px_56px_-20px_rgba(8,30,46,0.25)]">
+                  <img
+                    src={activeStage.image}
+                    alt={t(activeStage.title)}
+                    onClick={() => setLightboxOpen(true)}
+                    className="h-auto w-full cursor-zoom-in object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
                   <button
                     type="button"
-                    onClick={() => setInteractive3D(true)}
-                    aria-label={t(technology.simulation3d.activateButton)}
-                    className="group absolute inset-0 flex items-center justify-center bg-navy/10 transition-colors hover:bg-navy/25 focus:outline-none"
+                    onClick={() => setLightboxOpen(true)}
+                    className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[2px] bg-navy/90 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-paper shadow-lg backdrop-blur-sm transition-colors hover:bg-teal"
                   >
-                    <span className="inline-flex items-center gap-2.5 border border-paper/45 bg-navy/90 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-paper backdrop-blur-sm transition-colors group-hover:border-teal group-hover:bg-teal">
-                      <Box className="h-4 w-4" />
-                      <span>{t(technology.simulation3d.activateButton)}</span>
-                    </span>
+                    <Maximize2 className="h-3 w-3" />
+                    <span>{lang === 'en' ? 'Inspect Fullscreen' : '点击放大查看云图'}</span>
                   </button>
-                )}
-              </div>
-
-              {/* Bottom 3-Column 3D Simulation Specification Ledger */}
-              <div className="grid grid-cols-1 divide-y divide-paper/15 hairline-t-dark md:grid-cols-3 md:divide-x md:divide-y-0">
-                {technology.simulation3d.specsBar.map((item, sIdx) => (
-                  <div key={sIdx} className="px-5 py-4 md:px-6">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/60">
-                      0{sIdx + 1} // {t(item.label)}
-                    </div>
-                    <div className="mt-1 font-mono text-xs font-semibold text-paper tabular-nums">
-                      {t(item.value)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* PART 2: Iteration & Validation Wall (4-Card 35mm Documentary R&D Evidence) */}
-        <Reveal delay={0.1}>
-          <div>
-            <div className="mb-8 flex flex-col justify-between gap-3 pb-4 hairline-b-light md:flex-row md:items-end">
-              <div>
-                <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal">
-                  {t(technology.rdWallTitle)}
                 </div>
-                <p className="mt-1.5 text-sm text-slateMuted">
-                  {t(technology.rdWallSubtitle)}
-                </p>
-              </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
-                STAGE 01 → STAGE 04 CLOSED LOOP
-              </span>
-            </div>
 
-            <div className="grid grid-cols-1 hairline-border-light md:grid-cols-2 lg:grid-cols-4">
-              {technology.rdStages.map((stage, idx) => (
-                <article
-                  key={stage.code}
-                  className={`flex flex-col justify-between bg-paper ${
-                    idx > 0 ? 'border-t border-navy/12 lg:border-l lg:border-t-0' : ''
-                  } ${idx === 1 ? 'md:border-l md:border-t-0' : ''} ${
-                    idx === 3 ? 'md:border-l' : ''
-                  }`}
-                >
-                  <div>
-                    <div className="group relative aspect-[4/3] w-full overflow-hidden bg-navy">
+                {/* 6-Thumbnail Strip for Rapid Visual Jumping */}
+                <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+                  {technology.feaRevisions.map((rev, idx) => (
+                    <button
+                      key={rev.id}
+                      type="button"
+                      onClick={() => setActiveStageIdx(idx)}
+                      className={`overflow-hidden rounded-[2px] border bg-white p-1 transition-all ${
+                        idx === activeStageIdx
+                          ? 'border-teal ring-2 ring-teal/35'
+                          : 'border-navy/15 opacity-70 hover:opacity-100'
+                      }`}
+                    >
                       <img
-                        src={stage.image}
-                        alt={t(stage.phase)}
-                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                        src={rev.image}
+                        alt={`${rev.fromRev} to ${rev.toRev} thumbnail`}
+                        className="aspect-[16/10] w-full object-cover"
                       />
-                      <div className="absolute left-3 top-3 bg-navy/90 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-paper hairline-border-dark">
-                        {stage.code}
+                      <div className="mt-1 text-center font-mono text-[9px] font-bold text-navy">
+                        {rev.fromRev}→{rev.toRev}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right 4 Cols: Engineering Insight & Quantitative Deltas */}
+              <div className="flex flex-col justify-between p-6 md:p-8 lg:col-span-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-teal">
+                    <span>{activeStage.code}</span>
+                    <span>{activeStage.meshSize}</span>
+                  </div>
+                  <h3 className="mt-2 font-sans text-lg font-semibold leading-snug text-navy md:text-xl">
+                    {t(activeStage.title)}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-slateMuted">
+                    {t(activeStage.insight)}
+                  </p>
+
+                  {/* Quantitative Stress Metrics */}
+                  <div className="mt-6 space-y-2.5">
+                    <div className="rounded-[2px] border border-navy/12 bg-white px-4 py-3">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-slateMuted">
+                        {lang === 'en' ? '01 Vertical Tension Peak' : '01 竖向受拉峰值应力比'}
+                      </div>
+                      <div className="mt-1 font-mono text-sm font-bold text-navy tabular-nums">
+                        {activeStage.verticalChange}
                       </div>
                     </div>
 
-                    <div className="p-5 md:p-6">
-                      <h3 className="font-sans text-base font-semibold leading-snug text-navy">
-                        {t(stage.phase)}
-                      </h3>
-                      <p className="mt-2.5 text-xs leading-relaxed text-slateMuted md:text-[13px]">
-                        {t(stage.summary)}
-                      </p>
+                    <div className="rounded-[2px] border border-navy/12 bg-white px-4 py-3">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-slateMuted">
+                        {lang === 'en' ? '02 +25% Upstream Pull Peak' : '02 +25% 上游斜拉峰值'}
+                      </div>
+                      <div className="mt-1 font-mono text-sm font-bold text-navy tabular-nums">
+                        {activeStage.pullChange}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="mx-5 mb-5 border-t border-navy/12 pt-3 font-mono text-[11px] font-semibold text-teal md:mx-6 md:mb-6">
-                    {t(stage.metricBadge)}
+                    <div className="rounded-[2px] border-l-[3px] border-teal bg-navy px-4 py-3 text-paper">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7FE2D4]">
+                        {lang === 'en' ? 'Lower Weld End E Relief' : '下焊缝末端 E 应力改善'}
+                      </div>
+                      <div className="mt-1 font-mono text-sm font-bold text-paper tabular-nums">
+                        {activeStage.weldEndChange}
+                      </div>
+                    </div>
+
+                    {activeStage.gradedNote && (
+                      <div className="rounded-[2px] border border-teal/35 bg-teal/10 px-4 py-3 font-mono text-[11px] font-semibold leading-relaxed text-navy">
+                        {t(activeStage.gradedNote)}
+                      </div>
+                    )}
                   </div>
-                </article>
+                </div>
+
+                {/* Prev / Next Controls */}
+                <div className="mt-6 flex items-center justify-between gap-2 border-t border-navy/10 pt-5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveStageIdx(
+                        (prev) =>
+                          (prev - 1 + technology.feaRevisions.length) %
+                          technology.feaRevisions.length
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-navy/20 px-3.5 py-2 font-mono text-[11px] font-semibold uppercase text-navy transition-colors hover:bg-navy hover:text-paper"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <span>{lang === 'en' ? 'Prev' : '上一版'}</span>
+                  </button>
+                  <span className="font-mono text-[11px] text-slateMuted tabular-nums">
+                    0{activeStageIdx + 1} / 0{technology.feaRevisions.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveStageIdx((prev) => (prev + 1) % technology.feaRevisions.length)
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-[2px] bg-navy px-3.5 py-2 font-mono text-[11px] font-semibold uppercase text-paper transition-colors hover:bg-teal"
+                  >
+                    <span>{lang === 'en' ? 'Next' : '下一版'}</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* PART 4: 4-Layer Macro Summary + Confidentiality Disclosure */}
+        <Reveal delay={0.1}>
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {technology.macroLayers.map((layer) => (
+                <div
+                  key={layer.code}
+                  className="plate-ivory rounded-[2px] p-5 transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-teal">
+                    {layer.code}
+                  </div>
+                  <h4 className="mt-1.5 font-sans text-sm font-semibold text-navy">
+                    {t(layer.name)}
+                  </h4>
+                  <p className="mt-2 font-mono text-[11px] leading-relaxed text-slateMuted">
+                    {t(layer.spec)}
+                  </p>
+                </div>
               ))}
+            </div>
+
+            <div className="border-l-[3px] border-navy bg-navy/[0.04] px-5 py-4 font-mono text-[11px] leading-relaxed text-slateMuted">
+              {t(technology.confidentialityNotice)}
             </div>
           </div>
         </Reveal>
       </div>
+
+      {/* Fullscreen High-Resolution FEA Lightbox Modal */}
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="FEA Stress Comparison Lightbox"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#05131E]/95 p-4 backdrop-blur-md md:p-10"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div
+            className="relative max-h-[92vh] w-full max-w-6xl overflow-hidden rounded-[3px] border border-paper/20 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between bg-navy px-5 py-3 text-paper">
+              <div className="font-mono text-xs font-semibold text-[#7FE2D4]">
+                {activeStage.code} · {t(activeStage.title)} ({activeStage.meshSize})
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                className="inline-flex h-8 w-8 items-center justify-center border border-paper/25 text-paper hover:bg-teal"
+                aria-label="Close Fullscreen FEA View"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="max-h-[78vh] overflow-auto bg-white p-3 md:p-5">
+              <img
+                src={activeStage.image}
+                alt={t(activeStage.title)}
+                className="mx-auto h-auto max-h-[72vh] w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
