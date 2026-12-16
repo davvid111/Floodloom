@@ -204,7 +204,7 @@ export const ProductSection: React.FC = () => {
                   <img
                     src={product.cadShowcase.image}
                     alt="Floodloom real 3D CAD isometric model showing outer orange membrane, yellow buoyant crest float, and sculpted teal 4-hole internal diaphragm baffles"
-                    className="h-auto w-full object-contain"
+                    className="aspect-[16/8.6] w-full object-cover object-[center_36%]"
                   />
                 </TiltSurface>
 

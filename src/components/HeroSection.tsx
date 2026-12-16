@@ -160,24 +160,24 @@ export const HeroSection: React.FC = () => {
               </div>
 
               {/* Animated Rising Surge Horizon Mini-Wave */}
-              <div className="relative mt-4 h-8 overflow-hidden border border-paper/15 bg-[#05131E]/80">
+              <div className="relative mt-4 h-11 overflow-hidden border border-paper/15 bg-[#05131E]/90">
                 <svg
-                  viewBox="0 0 600 40"
+                  viewBox="0 0 600 44"
                   preserveAspectRatio="none"
                   className="animate-storm-wave absolute inset-y-0 left-0 h-full w-[200%]"
                 >
                   <path
-                    d="M0 22 Q 37.5 10, 75 22 T 150 22 T 225 22 T 300 22 T 375 22 T 450 22 T 525 22 T 600 22 L 600 40 L 0 40 Z"
-                    fill="rgba(14, 154, 142, 0.35)"
+                    d="M0 31 Q 37.5 24, 75 31 T 150 31 T 225 31 T 300 31 T 375 31 T 450 31 T 525 31 T 600 31 L 600 44 L 0 44 Z"
+                    fill="rgba(14, 154, 142, 0.38)"
                   />
                   <path
-                    d="M0 22 Q 37.5 10, 75 22 T 150 22 T 225 22 T 300 22 T 375 22 T 450 22 T 525 22 T 600 22"
+                    d="M0 31 Q 37.5 24, 75 31 T 150 31 T 225 31 T 300 31 T 375 31 T 450 31 T 525 31 T 600 31"
                     fill="none"
                     stroke="#7FE2D4"
                     strokeWidth="1.5"
                   />
                 </svg>
-                <div className="relative z-10 flex h-full items-center justify-between px-3 font-mono text-[9px] uppercase tracking-[0.14em] text-paper/80">
+                <div className="relative z-10 flex items-start justify-between px-3 pt-2 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-paper/90">
                   <span>SURGE THRESHOLD: 50 CM</span>
                   <span className="text-[#7FE2D4]">R12 ACTIVE</span>
                 </div>
