@@ -7,60 +7,69 @@ export const Footer: React.FC = () => {
   const { brand, footer } = siteConfig;
 
   return (
-    <footer className="bg-[#05131E] py-16 text-paper hairline-t-dark md:py-20">
+    <footer
+      data-nav-theme="dark"
+      className="bg-[#041A28] py-16 text-white md:py-20"
+    >
       <div className="editorial-container">
-        <div className="grid grid-cols-1 gap-10 pb-12 hairline-b-dark md:grid-cols-12 md:items-start">
-          {/* New Official Floodloom Logo & Tagline */}
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
+          {/* Brand Logo & Concise Tagline */}
           <div className="md:col-span-5">
             <img
               src={brand.logos.darkSurface}
               alt="Floodloom Official Logo"
-              className="h-9 w-auto object-contain"
+              className="h-8 w-auto object-contain"
             />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/72">
+            <p className="mt-4 max-w-sm text-[15px] leading-[1.7] text-[#B9C8CD]">
               {t(brand.tagline)}
             </p>
-            <div className="mt-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-paper/80">
-              <span className="inline-block h-1.5 w-1.5 shrink-0 bg-[#0E9A8E]" />
-              <span>{t(brand.competitionBadge)}</span>
-            </div>
+            <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-[#B9C8CD]/85">
+              {t(footer.declaration)}
+            </p>
           </div>
 
-          {/* Direct Channels */}
+          {/* Navigation Links */}
           <div className="md:col-span-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/50">
-              DIRECT CHANNELS
-            </div>
-            <ul className="mt-3 space-y-2.5 font-mono text-xs">
-              {footer.socialLinks.map((link) => (
-                <li key={link.label}>
+            <ul className="space-y-3 text-[15px]">
+              {footer.links.map((link) => (
+                <li key={link.href}>
                   <a
                     href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="text-paper/80 transition-colors hover:text-[#7FE2D4]"
+                    className="text-[#E3ECEF] transition-colors hover:text-[#9BD9C9]"
                   >
-                    {link.label}
+                    {t(link.label)}
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={`mailto:${brand.contactEmail}`}
+                  className="text-[#9BD9C9] transition-colors hover:text-white"
+                >
+                  {brand.contactEmail}
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Conrad Challenge Statement */}
+          {/* Accurate Media & Satellite Provenance */}
           <div className="md:col-span-4">
-            <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-paper/50">
-              CONRAD CHALLENGE STATEMENT
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-paper/68">
-              {t(footer.declaration)}
+            <p className="text-[13px] leading-[1.7] text-[#B9C8CD]/85">
+              {t(footer.mediaCredits)}
             </p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-3 font-mono text-[11px] text-paper/55 sm:flex-row">
+        <div className="mt-8 flex flex-col justify-between gap-2 text-[13px] text-[#B9C8CD]/75 sm:flex-row">
           <span>{t(footer.copyright)}</span>
-          <span>PRIMARY CONTACT: {brand.contactEmail}</span>
+          <a
+            href={brand.websiteUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-white"
+          >
+            floodloom.us
+          </a>
         </div>
       </div>
     </footer>

@@ -1,9 +1,13 @@
 import React from 'react';
 import { siteConfig } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
-import { Reveal, SectionEyebrow } from './Reveal';
-import { TiltSurface } from './TiltSurface';
 
+/**
+ * SdgSection — Open Editorial Sustainability Chapter
+ * -----------------------------------------------------------------------------
+ * Replaces the old 3-column equal-height card wall with generous open rows
+ * grounded directly on warm #F6F3EB.
+ */
 export const SdgSection: React.FC = () => {
   const { lang, t } = useLanguage();
   const { sdg } = siteConfig;
@@ -11,62 +15,48 @@ export const SdgSection: React.FC = () => {
   return (
     <section
       id="sdg"
-      className="bg-gradient-to-b from-[#ECEAE1] via-paper to-[#EAE7DE] py-24 text-navy hairline-b-light lg:py-36"
+      data-nav-theme="light"
+      className="bg-[#F6F3EB] py-20 text-[#041A28] md:py-32"
     >
       <div className="editorial-container">
-        <Reveal>
-          <div className="max-w-3xl">
-            <SectionEyebrow text={t(sdg.indexLabel)} />
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-4">
             <h2
-              className={`font-sans font-semibold text-navy ${
+              className={`font-display font-semibold text-[#041A28] ${
                 lang === 'en'
-                  ? 'text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.06] tracking-[-0.03em]'
-                  : 'text-[clamp(1.75rem,2.9vw,2.7rem)] leading-[1.18] tracking-[-0.01em]'
+                  ? 'text-[clamp(1.95rem,3.2vw,3.1rem)] leading-[1.08] tracking-[-0.03em]'
+                  : 'text-[clamp(1.75rem,2.9vw,2.75rem)] leading-[1.18] tracking-[-0.015em]'
               }`}
             >
               {t(sdg.title)}
             </h2>
           </div>
-        </Reveal>
 
-        {/* Sculptural 3-Column Architectural Monolith Triptych (Zero Circular Icon Cards) */}
-        <div className="mt-14 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-3">
-          {sdg.goals.map((goal, idx) => (
-            <Reveal key={goal.number} delay={idx * 0.06}>
-              <TiltSurface
-                maxTilt={4}
-                className="plate-ivory group relative flex h-full flex-col justify-between overflow-hidden rounded-[3px] border-t-[3px] border-t-teal p-7 md:p-8"
+          <div className="divide-y divide-[#041A28]/15 lg:col-span-8">
+            {sdg.goals.map((goal) => (
+              <div
+                key={goal.code}
+                className="grid grid-cols-1 gap-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-6"
               >
-                {/* Monumental Architectural Watermark Numeral */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 -top-6 select-none font-mono text-[8.5rem] font-bold leading-none text-navy/[0.045] transition-colors duration-500 group-hover:text-teal/[0.08]"
-                >
-                  {goal.numeral}
-                </span>
-
-                <div className="relative z-10">
-                  <div className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-teal">
-                    {goal.number}
-                  </div>
-                  <h3 className="mt-3 font-sans text-xl font-semibold text-navy md:text-2xl">
+                <div className="sm:col-span-3">
+                  <span className="font-mono text-[15px] font-semibold text-[#007870]">
+                    {goal.code}
+                  </span>
+                </div>
+                <div className="sm:col-span-9">
+                  <h3 className="font-display text-[20px] font-semibold text-[#041A28] md:text-[22px]">
                     {t(goal.title)}
                   </h3>
-                  <div className="mt-4 inline-block border-l-[3px] border-teal bg-navy/[0.04] px-3 py-1.5 font-mono text-xs font-semibold text-navy">
-                    {t(goal.metric)}
+                  <div className="mt-1.5 text-[14px] font-medium text-[#007870]">
+                    {t(goal.impact)}
                   </div>
-                  <p className="mt-5 text-sm leading-relaxed text-slateMuted">
+                  <p className="mt-2.5 text-[15px] leading-[1.72] text-[#4E5D68] md:text-[16px]">
                     {t(goal.description)}
                   </p>
                 </div>
-
-                <div className="relative z-10 mt-8 flex items-center justify-between border-t border-navy/10 pt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-slateMuted">
-                  <span>UNITED NATIONS 2030 AGENDA</span>
-                  <span className="font-bold text-teal">0{idx + 1}</span>
-                </div>
-              </TiltSurface>
-            </Reveal>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
