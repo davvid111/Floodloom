@@ -31,6 +31,7 @@ export interface TeamMember {
   nameEn: string;
   nameZh: string;
   isCaptain?: boolean;
+  photo?: string;
   role: Record<Language, string>;
   focus: Record<Language, string>;
   email: string;
@@ -630,9 +631,10 @@ export const siteConfig = {
         nameEn: 'Liu Yuhan',
         nameZh: '刘羽翰',
         isCaptain: true,
+        photo: '/images/team/liu-yuhan.jpg',
         role: {
-          en: 'Team Captain · Strategy & System Coordination',
-          zh: '队长 · 总体战略与系统统筹',
+          en: 'Strategy & System Coordination',
+          zh: '总体战略与系统统筹',
         },
         focus: {
           en: 'System architecture, Conrad Challenge roadmap, facility interviews, and cross-disciplinary integration.',
@@ -645,6 +647,7 @@ export const siteConfig = {
         order: '02',
         nameEn: 'Pan Ziou',
         nameZh: '潘子鸥',
+        photo: '/images/team/pan-ziou.jpg',
         role: {
           en: 'Product Design & Mechanical Engineering',
           zh: '产品设计与机械结构工程',
@@ -660,6 +663,7 @@ export const siteConfig = {
         order: '03',
         nameEn: 'Qin Zixi',
         nameZh: '秦子溪',
+        photo: '/images/team/qin-zixi.jpg',
         role: {
           en: 'Materials & Structural Validation',
           zh: '材料工程与力学验证',
@@ -675,6 +679,7 @@ export const siteConfig = {
         order: '04',
         nameEn: 'Li Junhan',
         nameZh: '李俊翰',
+        photo: '/images/team/li-junhan.jpg',
         role: {
           en: 'Digital Systems & Interactive Visualization',
           zh: '数字系统与交互视觉工程',
