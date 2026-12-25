@@ -49,8 +49,10 @@ export const TeamSection: React.FC = () => {
         {/* Open Portrait Gallery (Captain #01 First) */}
         {photographedMembers.length > 0 && (
           <div
-            className={`mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-7 md:mt-20 md:gap-y-12 ${
-              photographedMembers.length >= 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+            className={`mt-14 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:mt-20 md:grid-cols-3 md:gap-y-12 ${
+              photographedMembers.length >= 5
+                ? 'lg:grid-cols-5 lg:gap-x-5 xl:gap-x-6'
+                : 'lg:grid-cols-4 lg:gap-x-7'
             }`}
           >
             {photographedMembers.map((member) => (
