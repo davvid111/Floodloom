@@ -695,6 +695,7 @@ export const siteConfig = {
         order: '05',
         nameEn: 'Du Yihang',
         nameZh: '杜亦航',
+        photo: '/images/team/du-yihang.jpg',
         role: {
           en: 'Operations, Research & Sustainability Impact',
           zh: '场景调研与可持续发展评估',
